@@ -112,11 +112,7 @@
         line-height: 1.35; margin: 0 0 8px; letter-spacing: .05em;
       }
       .meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-      .meta-chip {
-        font-size: 11.5px; font-weight: 500; padding: 3px 10px; border-radius: 999px;
-        background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line);
-      }
-      .meta-chip strong { color: var(--berry); }
+      .meta-date { font-size: 11.5px; color: var(--ink-soft); }
 
       /* ---------- section labels ---------- */
       .sec-label {
@@ -268,32 +264,6 @@
       .tab-btn[aria-selected="true"] .tab-dot { background: var(--berry); }
       .tab-dot { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
 
-      /* ---------- timeline ---------- */
-      .tl-list { position: relative; margin-top: 4px; padding-left: 18px; }
-      .tl-list::before {
-        content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px;
-        width: 2px; background: var(--line); border-radius: 2px;
-      }
-      .tl-item {
-        position: relative; display: block; width: 100%; text-align: left; cursor: pointer;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-        box-shadow: var(--shadow); padding: 8px 11px; margin-bottom: 7px; color: var(--ink);
-      }
-      .tl-item::before {
-        content: ""; position: absolute; left: -17.5px; top: 15px;
-        width: 7px; height: 7px; border-radius: 50%;
-        background: var(--berry); border: 2px solid var(--bg);
-      }
-      .tl-item.plain { cursor: default; }
-      .tl-date { display: flex; align-items: center; gap: 7px; font-family: var(--font-display); font-size: 11.5px; font-weight: 500; color: var(--gold); letter-spacing: .05em; }
-      .tl-tag {
-        font-size: 10.5px; font-weight: 500; padding: 0 7px; border-radius: 999px;
-        background: var(--gold-soft); color: var(--warn);
-      }
-      .tl-head { display: block; font-weight: 500; font-size: 13px; line-height: 1.5; margin-top: 2px; }
-      .tl-sub { display: block; font-size: 12px; line-height: 1.55; color: var(--ink-soft); margin-top: 1px; }
-      .tl-open { display: block; font-size: 11.5px; font-weight: 500; color: var(--pine); margin-top: 3px; }
-
       /* ---------- detail sheet ---------- */
       .sheet-backdrop {
         position: fixed; inset: 0; z-index: 59; background: rgba(20, 16, 10, .45);
@@ -370,7 +340,7 @@
         <div class="hero-cap">
           <h1>クリスマスの紅茶とお菓子</h1>
           <div class="meta-row">
-            <span class="meta-chip">調査日 <strong>2026年12月19日</strong></span>
+            <span class="meta-date">調査日 2026年12月19日</span>
           </div>
         </div>
       </header>
@@ -585,40 +555,6 @@
         <p class="alcohol-note">グリューワインは酒類です（20歳未満は購入不可）。ノンアルコールで楽しみたい場合は、紅茶タブのロンネフェルト「グリューワインティー」やクスミティー「グロッグ」が同じ香りの方向性です。</p>
       </section>
 
-      <!-- ===== タイムライン ===== -->
-      <section class="panel" data-panel="timeline" aria-labelledby="tab-timeline-label">
-        <div class="panel-head">
-          <h2>タイムライン</h2>
-        </div>
-        <div class="tl-list">
-<div class="tl-item plain"><span class="tl-date">2026年12月19日<span class="tl-tag">更新</span></span><span class="tl-head">カルディの5商品が公式オンラインストアで完売に、紅茶2商品はカートにて10％OFF</span><span class="tl-sub">カルディのキューブシュトレン、カーラ チョコカレンダー、クリスマスぱっちんポーチ、クリスマスポシェット シマエナガ、ノエル（焙煎珈琲）が公式オンラインストアで完売になりました（2026年12月19日確認、店舗在庫は未確認）。カルディのトワイニング アドベントティー カレンダーとジャンナッツ クリスマスブレンド2026は、オンラインストア限定で12月25日10:00までカートにて10％OFFです。</span></div>
-<div class="tl-item plain"><span class="tl-date">2026年12月16日<span class="tl-tag">更新</span></span><span class="tl-head">TEAPOND「ティーバッグセレクション クリスマスコレクション」が売り切れに</span><span class="tl-sub">TEAPOND ティーバッグセレクション クリスマスコレクション8種入り（1,944円）は、公式クリスマスページで品切れになりました（2026年12月16日確認）。価格は1,944円のままです。</span></div>
-<div class="tl-item plain"><span class="tl-date">2026年12月13日<span class="tl-tag">更新</span></span><span class="tl-head">ダマンフレール「アドベントカレンダー2026」が再び売り切れ、ハーニー＆サンズ「ホワイト・クリスマス」は在庫ありに</span><span class="tl-sub">ダマンフレール アドベントカレンダー2026（9,720円）は日本公式ストアで再び売り切れ（SOLD OUT）になりました。ハーニー＆サンズ ホワイト・クリスマス30サシェ入り缶（4,536円）は公式ページで在庫ありに戻り、販売中です（いずれも2026年12月13日確認）。</span></div>
-<div class="tl-item plain"><span class="tl-date">2026年12月10日<span class="tl-tag">更新</span></span><span class="tl-head">ダマンフレール「アドベントカレンダー2026」が再入荷</span><span class="tl-sub">ダマンフレール アドベントカレンダー2026が日本公式ストアで再入荷しました（9,720円・残り3点、購入可）。ハーニー＆サンズ ホワイト・クリスマスは引き続き売り切れです。クスミティー・TEAPONDは価格変更なし。</span></div>
-<div class="tl-item plain"><span class="tl-date">2026年12月7日<span class="tl-tag">更新</span></span><span class="tl-head">紅茶にティーメーカーズ・オブ・ロンドンを追加</span><span class="tl-sub">ティーメーカーズ・オブ・ロンドン『クリスマス・ティー・ブレンド』（ティーバッグ20袋入り3,499円／リーフティー125g 3,799円、冬季限定）を紅茶に追加しました。ダマンフレール アドベントカレンダー2026は引き続き売り切れで、訳あり品（8,262円）は残り3点です（12月7日確認）。カルディ公式オンラインは確認でき、ノエル（焙煎珈琲）200gは1,382円のままです。</span></div>
-<div class="tl-item plain"><span class="tl-date">2026年12月3日<span class="tl-tag">更新</span></span><span class="tl-head">ダマンフレール「アドベントカレンダー2026」が売り切れに。お菓子に6件追加</span><span class="tl-sub">ダマンフレール アドベントカレンダー2026は日本公式ストアで売り切れ（訳あり品8,262円が残り2点あり）。TWG ティーテディ テイスターは公式オンラインストアで見つからず確認不可（サロン＆ブティックは未確認）。お菓子にルピシアのロンポワンクッキー（420円）と「2026冬 焼き菓子と紅茶のセット」（2,500円）、DEMELのクリスマス商品4件を追加しました。カルディ公式オンラインは混雑で確認できず、カルディ商品は11月30日時点のままです。</span></div>
-<button type="button" class="tl-item" data-detail="detail-p5" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年12月1日<span class="tl-tag">予定</span></span><span class="tl-head">TWG Tea が価格改定を予告（約5〜22％）</span><span class="tl-sub">この日からの改定予告が、TWGの2026年限定の案内に記載されています。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<div class="tl-item plain"><span class="tl-date">2026年11月30日<span class="tl-tag">更新</span></span><span class="tl-head">ハーニー＆サンズ ホワイト・クリスマス（30サシェ・4,536円）が売り切れになりました</span><span class="tl-sub">その他の掲載商品は価格・販売状況に変更なし。</span></div>
-<div class="tl-item plain"><span class="tl-date">2026年11月27日<span class="tl-tag">更新</span></span><span class="tl-head">note記事「2026クリスマス限定紅茶まとめ」から紅茶17件を追加</span><span class="tl-sub">マリアージュ フレール「ノエル オーヴァー ザ レインボー」（80g特別装丁缶・5,940円）、「クリスマス ソング」「ノエル ラプソディー」、フォートナム＆メイソン「クリスマス スパイスグリーンティー」、ダマンフレール「ルイボスノエル」「クリスマスティー ティザーヌ」、ルピシア「ジョワイユ・ノエル」「オレンジポマンダー」「クリスマスリース」と、新ブランドのUf-fu、リーフルダージリンハウス、カレルチャペック、NAVARASA、amsu teaを追加しました。同記事に載っている既存掲載の紅茶には、詳細に出典としてnote記事へのリンクを追加しています。価格は2026年11月時点の調査価格です。</span></div>
-<div class="tl-item plain"><span class="tl-date">2026年11月23日<span class="tl-tag">更新</span></span><span class="tl-head">ルピシアを新規追加、3ブランドに新商品を追加</span><span class="tl-sub">紅茶の一覧に新ブランド「ルピシア」（クリスマスティー 2026 ～ブッシュ ド ノエル～、キャロル、ジングルベル、ホワイトクリスマス、デカフェ・キャロル、ティーバッグセット 5種、カランドリエ・ドゥ・ラヴァン 2026の7商品）を追加。あわせてハーニー＆サンズに「アドベント・カレンダー2026」「クッキー＆クリーム」、TWG Teaに「ティーテディ テイスター」、カルディで買えるクリスマスティーとして「トワイニング アドベントティー カレンダー」「ジャンナッツ クリスマスブレンド2026」を追加しました。既存掲載商品の価格・販売状況も公式ページで再確認し、変更はありませんでした。</span></div>
-<div class="tl-item plain"><span class="tl-date">2026年11月22日<span class="tl-tag">更新</span></span><span class="tl-head">「お菓子・飲み物」タブを追加</span><span class="tl-sub">クリスマスティー以外の欄として、無印良品・カルディ・成城石井の2026年クリスマス限定のお菓子と飲み物（全18件）を追加しました。下のタブ「お菓子・飲み物」から見られます。</span></div>
-<button type="button" class="tl-item" data-detail="detail-p7" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月19日</span><span class="tl-head">TWG アドベントカレンダーが全国サロン＆ブティックでも販売へ</span><span class="tl-sub">SPUR（2026-11-13）の案内では11月19日より店頭販売。東急系公式案内の「オンライン限定」とは食い違いあり。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p16" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月19日</span><span class="tl-head">クスミティー「ホリデー ミニコフレ」発売</span><span class="tl-sub">ブルームーン／ル・デセール／ツァレブナのミニ缶3種×各3個、2,160円。公式ページでは11月19日発売。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p8" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月17日</span><span class="tl-head">この調査の確認日</span><span class="tl-sub">TEAPOND公式クリスマスページ（10商品掲載）と、クスミティー公式 HOLIDAY COLLECTION 2026 を実ページで確認した日。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p3" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月13日</span><span class="tl-head">SPURが2026年アドベント特集を公開</span><span class="tl-sub">マリアージュフレールのアドベントカレンダーなどの出典記事が公開された日。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p17" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月11日</span><span class="tl-head">ダマンフレール 2026年限定がスタート</span><span class="tl-sub">クリスマスティー（ルージュ）やノエル ア パリなど、2026年限定は11月11日スタート。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p11" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月6日</span><span class="tl-head">クスミティー 2026年コレクション発売</span><span class="tl-sub">テーマは「Le Cabinet de Voyance 〜占い師の小部屋〜」。ブルームーン、ル・デセール、ツァレブナ、グロッグなど。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p5" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月5日</span><span class="tl-head">TWG Tea 2026年限定 販売開始</span><span class="tl-sub">レッドクリスマスティー、ジョイ オブ クリスマスティー、アドベントカレンダーなど。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p37" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月4日</span><span class="tl-head">三越伊勢丹「外国展のクリスマス」2026ページにエディアール掲載</span><span class="tl-sub">HEDIARDのまとめ買い対象品（3,780円／セール3,024円）が掲載。クリスマス限定ティーセットかは商品名からは未確認。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p28" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月1日</span><span class="tl-head">フォートナム＆メイソン クリスマススパイスティーの店頭販売開始</span><span class="tl-sub">伊勢丹新宿店 本館地下1階フードステージで販売（12月25日まで、なくなり次第終了）。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p9" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月1日</span><span class="tl-head">TEAPOND「ホリデーティーカレンダー2026-2027」発売</span><span class="tl-sub">ティーバッグ12種×各1個（12月23日〜1月3日の日付入り）、3,132円。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p23" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月1日</span><span class="tl-head">ハーニー＆サンズ「ホリデーコレクション2026」発売</span><span class="tl-sub">ホリデー、セレブレーション、ホワイト・クリスマスなど各4,536円。なくなり次第終了。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-w0" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年10月31日</span><span class="tl-head">カルディ「グリューワインセット（白）」販売開始</span><span class="tl-sub">耐熱グラス付き・数量限定で店舗＋オンライン販売（1,580円）。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p3" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年10月31日時点</span><span class="tl-head">マリアージュフレール 一部アドベントに売り切れ表示</span><span class="tl-sub">ノエル マジェステ／インペリアルは10月31日時点で売り切れ表示。同日時点の価格でノエル系を確認。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-<button type="button" class="tl-item" data-detail="detail-p33" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年10月19日</span><span class="tl-head">ラデュレ クリスマスコレクション2026 公式リリース</span><span class="tl-sub">アドベントカレンダーやマカロン等が中心で、クリスマス限定の茶葉商品は掲載されていなかった。</span><span class="tl-open">対象商品の詳細を見る</span></button>
-        </div>
-      </section>
-
       <footer>
         <p>調査日：2026年12月19日。価格は特記なき限り税込・調査時点のもの。各商品の出典リンクは、商品をタップした詳細の中にあります。</p>
       </footer>
@@ -639,10 +575,6 @@
         <button type="button" class="tab-btn" role="tab" id="tab-drinks-label" data-tab="drinks" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 2.57-1.5 7.43a2 2 0 0 1-1.96 1.57H8.46A2 2 0 0 1 6.5 10L5 2.57"/></svg>
           飲み物<span class="tab-dot"></span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" id="tab-timeline-label" data-tab="timeline" aria-selected="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          タイムライン<span class="tab-dot"></span>
         </button>
       </div>
     </nav>
