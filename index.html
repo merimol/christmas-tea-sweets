@@ -1,0 +1,1904 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>クリスマスの紅茶とお菓子</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --font-display: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+        --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+        --bg: #fbf8ef;
+        --surface: #fffdf8;
+        --surface-2: #efe7d6;
+        --ink: #2b2620;
+        --ink-soft: #6f675c;
+        --line: #ddd2bd;
+        --pine: #2e4a38;
+        --pine-ink: #f7f2e7;
+        --berry: #b04139;
+        --berry-soft: #f3e0da;
+        --gold: #a97c1f;
+        --gold-soft: #f0e6cd;
+        --ok: #33754a;
+        --ok-soft: #e2ecdc;
+        --warn: #a97c1f;
+        --warn-soft: #f0e6cd;
+        --muted: #8a8072;
+        --muted-soft: #ece4d2;
+        --shadow: 0 1px 3px rgba(80, 64, 40, .08), 0 8px 22px rgba(80, 64, 40, .06);
+        --nav-h: 50px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #24211c;
+          --surface: #272219;
+          --surface-2: #322b20;
+          --ink: #f0e8d8;
+          --ink-soft: #c4b9a4;
+          --line: #453b2c;
+          --pine: #a9c6a2;
+          --pine-ink: #1e2b21;
+          --berry: #e3a294;
+          --berry-soft: #402722;
+          --gold: #d9b96a;
+          --gold-soft: #3a3120;
+          --ok: #a9cfa0;
+          --ok-soft: #26351f;
+          --warn: #e0c078;
+          --warn-soft: #3a3120;
+          --muted: #b3a78f;
+          --muted-soft: #2e2820;
+          --shadow: 0 1px 3px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.25);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 14px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px);
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 14px; }
+      button { font-family: inherit; }
+      :focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
+
+      /* ---------- panels / tabs ---------- */
+      .panel { display: none; }
+      .panel.active { display: block; }
+      .panel-head { padding: 10px 0 2px; }
+      .panel-head h2 {
+        font-family: var(--font-display);
+        font-weight: 500; font-size: clamp(18px, 4.6vw, 22px);
+        margin: 0; line-height: 1.4; letter-spacing: .06em;
+      }
+
+      /* ---------- hero (home only) ---------- */
+      .hero { margin: 0; }
+      .tartan-band {
+        height: 30px;
+        margin: 0 -14px;
+        background-color: #1e3025;
+        background-image:
+          repeating-linear-gradient(0deg, rgba(247,242,231,.5) 0 1px, transparent 1px 12px),
+          repeating-linear-gradient(0deg,
+            rgba(122,30,42,.85) 0 9px,
+            transparent 9px 23px),
+          repeating-linear-gradient(90deg, rgba(196,161,72,.45) 0 1px, transparent 1px 12px),
+          repeating-linear-gradient(90deg,
+            rgba(122,30,42,.85) 0 9px,
+            transparent 9px 23px);
+        background-size: 30px 30px;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-cap { max-width: 880px; margin: 0 auto; padding: 12px 0 0; }
+      h1 {
+        font-family: var(--font-display);
+        font-weight: 500; font-size: clamp(21px, 5.4vw, 28px);
+        line-height: 1.35; margin: 0 0 8px; letter-spacing: .05em;
+      }
+      .meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .meta-chip {
+        font-size: 11.5px; font-weight: 500; padding: 3px 10px; border-radius: 999px;
+        background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line);
+      }
+      .meta-chip strong { color: var(--berry); }
+
+      /* ---------- section labels ---------- */
+      .sec-label {
+        font-family: var(--font-display);
+        font-size: 12.5px; font-weight: 700; letter-spacing: .12em; color: var(--gold);
+        margin: 20px 0 8px;
+      }
+      .sec-note { color: var(--ink-soft); font-size: 12.5px; margin: -2px 0 8px; }
+
+      /* ---------- ranking swipe ---------- */
+      .swipe {
+        display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+        padding: 2px 2px 12px; margin: 0 -2px;
+        scrollbar-width: none;
+      }
+      .swipe::-webkit-scrollbar { display: none; }
+      .swipe-card {
+        flex: 0 0 78%; scroll-snap-align: start; text-align: left; cursor: pointer;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); padding: 12px 14px; color: var(--ink);
+        display: flex; flex-direction: column; gap: 4px; min-height: 100px;
+      }
+      @media (min-width: 640px) { .swipe-card { flex-basis: 44%; } }
+      .sw-num {
+        font-family: var(--font-display); font-weight: 700; font-size: 20px;
+        color: var(--berry); line-height: 1.1; letter-spacing: .03em;
+      }
+      .sw-brands { font-weight: 700; font-size: 13.5px; line-height: 1.55; flex: 1; }
+      .sw-open { font-size: 12.5px; font-weight: 700; color: var(--pine); }
+      .note-tile {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px;
+        padding: 11px 13px; font-size: 13px;
+      }
+      .note-tile b { display: block; margin-bottom: 2px; }
+      .note-tile span { color: var(--ink-soft); }
+
+      .count-line { font-size: 12px; color: var(--ink-soft); margin: 6px 2px 6px; }
+
+      /* ---------- filter bar (dropdowns + search) ---------- */
+      .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 2px; }
+      .f-field { flex: 1 1 148px; display: flex; flex-direction: column; gap: 4px; }
+      .f-search { flex-basis: 100%; }
+      @media (min-width: 640px) { .f-search { flex-basis: 200px; } }
+      .f-label { font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--gold); }
+      .f-select, .f-input {
+        width: 100%; min-height: 38px; padding: 6px 11px;
+        border: 1px solid var(--line); border-radius: 11px;
+        background: var(--surface); color: var(--ink);
+        font-family: inherit; font-size: 13px; font-weight: 500;
+      }
+      .f-input { font-weight: 400; }
+      .f-input::placeholder { color: var(--muted); }
+      .pc-tag {
+        font-size: 11px; font-weight: 700; line-height: 1.5;
+        padding: 1px 9px; border-radius: 999px;
+        background: var(--gold-soft); color: var(--warn);
+        vertical-align: 1px;
+      }
+      .pc-tag.soldout { background: var(--berry-soft); color: var(--berry); }
+      .pc-new {
+        display: inline-block; font-size: 11px; font-weight: 700; line-height: 1.5;
+        padding: 1px 9px; border-radius: 999px; margin-left: 8px;
+        background: var(--berry); color: var(--surface);
+        font-family: var(--font-body); letter-spacing: .08em; vertical-align: 2px;
+      }
+
+      /* ---------- product list rows ---------- */
+      .pgrid { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+      @media (min-width: 820px) { .pgrid { grid-template-columns: 1fr 1fr; column-gap: 30px; } }
+      .pcard {
+        text-align: left; cursor: pointer; color: var(--ink);
+        background: none; border: none; border-bottom: 1px solid var(--line);
+        padding: 8px 22px 8px 6px; width: 100%; position: relative;
+        display: flex; align-items: center; gap: 10px; min-height: 56px;
+      }
+      .pcard::after {
+        content: "›"; position: absolute; right: 6px; top: 50%;
+        transform: translateY(-50%); font-size: 19px; line-height: 1; color: var(--muted);
+      }
+      .pcard:hover { background: var(--surface); }
+      .pcard[hidden] { display: none; }
+      .pc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+      .pc-sub { order: 1; font-size: 10.5px; font-weight: 700; color: var(--pine); letter-spacing: .16em; line-height: 1.5; }
+      .pc-name {
+        order: 2; font-family: var(--font-display);
+        font-weight: 500; font-size: 14px; line-height: 1.45; color: var(--ink);
+        letter-spacing: .02em;
+      }
+      .pc-desc {
+        order: 3; font-size: 11.5px; font-weight: 400; color: var(--muted); line-height: 1.5;
+        display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .pc-price {
+        font-family: var(--font-display);
+        font-weight: 700; color: var(--berry); font-size: 13.5px; white-space: nowrap;
+        letter-spacing: .02em;
+      }
+      .more-btn {
+        display: block; width: 100%; margin-top: 10px; min-height: 40px; cursor: pointer;
+        background: var(--surface); color: var(--pine); border: 1.5px solid var(--pine);
+        border-radius: 999px; font-family: var(--font-display); font-size: 14px; font-weight: 500;
+        letter-spacing: .04em;
+      }
+      .more-btn[hidden] { display: none; }
+
+      /* ---------- layer switch (定番・海外) ---------- */
+      .layer-btn {
+        display: block; width: 100%; margin-top: 12px; min-height: 46px; cursor: pointer;
+        background: var(--pine); color: var(--pine-ink); border: 1.5px solid var(--pine);
+        border-radius: 13px; font-family: var(--font-display); font-size: 13.5px; font-weight: 500;
+        letter-spacing: .04em; padding: 9px 14px;
+      }
+      .layer-btn .lb-sub { display: block; font-size: 12px; font-weight: 400; opacity: .85; margin-top: 2px; }
+      @media (min-width: 820px) { .layer-btn { margin-top: 24px; } }
+      .layer-btn[hidden] { display: none; }
+      .back-btn {
+        appearance: none; cursor: pointer; min-height: 40px; margin: 0 0 12px;
+        background: var(--surface); color: var(--pine); border: 1.5px solid var(--pine);
+        border-radius: 999px; font-family: var(--font-display); font-size: 13px; font-weight: 500;
+        letter-spacing: .03em; padding: 6px 16px;
+      }
+      .back-btn[hidden] { display: none; }
+
+      .alcohol-note {
+        margin-top: 12px; font-size: 12.5px; color: var(--berry); font-weight: 700;
+        background: var(--berry-soft); border-radius: 10px; padding: 9px 12px;
+      }
+      footer { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 11.5px; color: var(--ink-soft); }
+      footer p { margin: 0 0 6px; }
+
+      /* ---------- bottom tab bar ---------- */
+      .tabbar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: var(--surface); border-top: 1px solid var(--line);
+        padding-bottom: env(safe-area-inset-bottom);
+        box-shadow: 0 -4px 16px rgba(80, 64, 40, .08);
+      }
+      .tabbar-inner {
+        max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr);
+      }
+      .tab-btn {
+        appearance: none; border: none; background: none; cursor: pointer; color: var(--muted);
+        min-height: var(--nav-h); padding: 5px 2px 4px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        font-family: var(--font-display); font-size: 11px; font-weight: 500; letter-spacing: .05em;
+      }
+      .tab-btn svg { width: 18px; height: 18px; }
+      .tab-btn[aria-selected="true"] { color: var(--pine); }
+      .tab-btn[aria-selected="true"] .tab-dot { background: var(--berry); }
+      .tab-dot { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+
+      /* ---------- timeline ---------- */
+      .tl-list { position: relative; margin-top: 4px; padding-left: 18px; }
+      .tl-list::before {
+        content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px;
+        width: 2px; background: var(--line); border-radius: 2px;
+      }
+      .tl-item {
+        position: relative; display: block; width: 100%; text-align: left; cursor: pointer;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 8px 11px; margin-bottom: 7px; color: var(--ink);
+      }
+      .tl-item::before {
+        content: ""; position: absolute; left: -17.5px; top: 15px;
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--berry); border: 2px solid var(--bg);
+      }
+      .tl-item.plain { cursor: default; }
+      .tl-date { display: flex; align-items: center; gap: 7px; font-family: var(--font-display); font-size: 11.5px; font-weight: 500; color: var(--gold); letter-spacing: .05em; }
+      .tl-tag {
+        font-size: 10.5px; font-weight: 500; padding: 0 7px; border-radius: 999px;
+        background: var(--gold-soft); color: var(--warn);
+      }
+      .tl-head { display: block; font-weight: 500; font-size: 13px; line-height: 1.5; margin-top: 2px; }
+      .tl-sub { display: block; font-size: 12px; line-height: 1.55; color: var(--ink-soft); margin-top: 1px; }
+      .tl-open { display: block; font-size: 11.5px; font-weight: 500; color: var(--pine); margin-top: 3px; }
+
+      /* ---------- detail sheet ---------- */
+      .sheet-backdrop {
+        position: fixed; inset: 0; z-index: 59; background: rgba(20, 16, 10, .45);
+      }
+      .sheet-backdrop[hidden] { display: none; }
+      .sheet {
+        position: fixed; inset: 0; z-index: 60; background: var(--bg); color: var(--ink);
+        overflow-y: auto; overscroll-behavior: contain;
+      }
+      .sheet[hidden] { display: none; }
+      @media (min-width: 760px) {
+        .sheet { inset: 24px auto 24px 50%; transform: translateX(-50%); width: 720px; border-radius: 20px; box-shadow: 0 18px 60px rgba(0,0,0,.35); }
+      }
+      .sheet-bar {
+        position: sticky; top: 0; z-index: 2; background: var(--bg);
+        display: flex; align-items: center; gap: 8px;
+        padding: 12px 14px; border-bottom: 1px solid var(--line);
+      }
+      .sheet-bar .pos { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin-right: auto; }
+      .bar-btn {
+        appearance: none; cursor: pointer; min-height: 40px; min-width: 44px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; font-family: var(--font-display); font-size: 13px; font-weight: 500; padding: 6px 13px;
+      }
+      .bar-btn:disabled { opacity: .35; cursor: default; }
+      .sheet-body { padding: 16px 16px 40px; max-width: 680px; margin: 0 auto; }
+      .sheet-body .d-brand { font-family: var(--font-display); font-weight: 500; font-size: 13.5px; margin: 0 0 6px; letter-spacing: .03em; }
+      .sheet-body .d-en { font-size: 12.5px; color: var(--ink-soft); font-weight: 400; margin-left: 8px; }
+      .sheet-body .d-title {
+        font-family: var(--font-display);
+        font-weight: 500; font-size: 19px; line-height: 1.45; margin: 8px 0 3px;
+        letter-spacing: .03em;
+      }
+      .sheet-body .d-price { font-family: var(--font-display); font-weight: 700; color: var(--berry); font-size: 16px; margin: 0 0 8px; letter-spacing: .02em; }
+      .badge {
+        display: inline-block; font-family: var(--font-display); font-size: 12px; font-weight: 500; padding: 3px 11px;
+        border-radius: 999px; white-space: nowrap; letter-spacing: .03em;
+      }
+      .badge.ok { background: var(--ok-soft); color: var(--ok); }
+      .badge.store { background: var(--gold-soft); color: var(--warn); }
+      .badge.partial { background: var(--warn-soft); color: var(--warn); }
+      .badge.none { background: var(--muted-soft); color: var(--muted); }
+      .sheet-body .route { font-size: 13.5px; margin: 10px 0 0; }
+      .sheet-body .route b { color: var(--pine); }
+      .sheet-body .item-desc { font-size: 13.5px; color: var(--ink-soft); margin: 5px 0 0; }
+      .sheet-body .item-desc .soldout { color: var(--berry); font-weight: 700; }
+      .sheet-body .note {
+        font-size: 12.5px; color: var(--ink-soft); background: var(--surface-2);
+        border-radius: 8px; padding: 8px 10px; margin: 10px 0 0;
+      }
+      .sheet-body .note b { color: var(--ink); }
+      .sheet-body .src { font-size: 12px; margin: 12px 0 0; color: var(--ink-soft); }
+      .sheet-body .src a { color: var(--pine); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+      .unconfirmed-tag {
+        display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--warn);
+        background: var(--warn-soft); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .wine-full .wine-top { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+      .wine-full .wine-name { font-weight: 700; font-size: 16px; }
+      .wine-full .wine-where { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--pine); white-space: nowrap; }
+      .wine-full p { font-size: 13.5px; color: var(--ink-soft); }
+      .wine-full .price { color: var(--berry); font-weight: 700; }
+      .wine-full .src { font-size: 12.5px; }
+      .wine-full .src a { color: var(--pine); word-break: break-all; }
+      .sheet-hint { text-align: center; font-size: 12px; color: var(--ink-soft); margin: 22px 0 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ===== shared header ===== -->
+      <header class="hero">
+        <div class="tartan-band" aria-hidden="true"></div>
+        <div class="hero-cap">
+          <h1>クリスマスの紅茶とお菓子</h1>
+          <div class="meta-row">
+            <span class="meta-chip">調査日 <strong>2026年12月19日</strong></span>
+          </div>
+        </div>
+      </header>
+
+      <section class="panel active" data-panel="tea" aria-labelledby="tab-tea-label">
+        <div class="panel-head">
+          <h2>紅茶</h2>
+        </div>
+        <div class="filter-bar">
+          <label class="f-field f-search"><span class="f-label">キーワードで探す</span><input type="search" class="f-input" data-search="tea" placeholder="商品名・ブランドで探す" autocomplete="off"></label>
+          <label class="f-field"><span class="f-label">お店・ブランド</span><select class="f-select" data-brand-select="tea" aria-label="お店・ブランドで絞り込み">
+<option value="all">すべてのお店・ブランド</option>
+<option value="マリアージュフレール">マリアージュフレール（8）</option>
+<option value="TWG Tea">TWG Tea（4）</option>
+<option value="TEAPOND">TEAPOND（3）</option>
+<option value="クスミティー">クスミティー（6）</option>
+<option value="ダマンフレール">ダマンフレール（5）</option>
+<option value="ロンネフェルト">ロンネフェルト（3）</option>
+<option value="ハーニー＆サンズ">ハーニー＆サンズ（7）</option>
+<option value="フォートナム＆メイソン">フォートナム＆メイソン（3）</option>
+<option value="ルピシア">ルピシア（10）</option>
+<option value="カルディ">カルディ（2）</option>
+<option value="Uf-fu">Uf-fu（1）</option>
+<option value="リーフルダージリンハウス">リーフルダージリンハウス（1）</option>
+<option value="カレルチャペック">カレルチャペック（2）</option>
+<option value="NAVARASA">NAVARASA（3）</option>
+<option value="amsu tea">amsu tea（1）</option>
+<option value="ニナス">ニナス（3）</option>
+<option value="ラデュレ">ラデュレ（1）</option>
+<option value="ウエッジウッド">ウエッジウッド（2）</option>
+<option value="エディアール">エディアール（2）</option>
+<option value="ル・パレ・デ・テ">ル・パレ・デ・テ（3）</option>
+<option value="ベッジュマン＆バートン">ベッジュマン＆バートン（4）</option>
+<option value="サンダルフォー">サンダルフォー（1）</option>
+          </select></label>
+          <label class="f-field"><span class="f-label">並び替え</span><select class="f-select" data-sort-select="tea" aria-label="並び替え">
+            <option value="newest" selected>新しい順</option>
+            <option value="default">おすすめ順</option>
+            <option value="price-asc">価格が安い順</option>
+            <option value="price-desc">価格が高い順</option>
+            <option value="brand">ブランド順</option>
+          </select></label>
+        </div>
+        <p class="count-line" data-count="tea" aria-live="polite"></p>
+        <button type="button" class="back-btn" data-layer-go="buy" hidden>← 2026年限定の商品に戻る</button>
+        <div class="pgrid" data-grid="tea">
+<button type="button" class="pcard" data-detail="detail-p0" data-group="tea" data-avail="buy" data-brand="マリアージュフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ノエル ロワイヤル</span><span class="pc-sub">マリアージュフレール</span></span><span class="pc-price">4,968円</span></button>
+<button type="button" class="pcard" data-detail="detail-p1" data-group="tea" data-avail="buy" data-brand="マリアージュフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ノエル プリンシエ</span><span class="pc-sub">マリアージュフレール</span></span><span class="pc-price">4,968円</span></button>
+<button type="button" class="pcard" data-detail="detail-p2" data-group="tea" data-avail="buy" data-brand="マリアージュフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ノエル イン ラヴ</span><span class="pc-sub">マリアージュフレール</span></span><span class="pc-price">6,696円</span></button>
+<button type="button" class="pcard" data-detail="detail-p3" data-group="tea" data-avail="buy" data-brand="マリアージュフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">アドヴェントカレンダー ノエル ラッキー</span><span class="pc-sub">マリアージュフレール</span></span><span class="pc-price">17,280円</span></button>
+<button type="button" class="pcard" data-detail="detail-p4" data-group="tea" data-avail="buy" data-brand="マリアージュフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">エスプリ ド ノエル</span><span class="pc-sub">マリアージュフレール</span></span><span class="pc-price">5,184円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p58" data-group="tea" data-avail="buy" data-brand="マリアージュフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ノエル オーヴァー ザ レインボー</span><span class="pc-sub">マリアージュフレール</span></span><span class="pc-price">5,940円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p60" data-group="tea" data-avail="buy" data-brand="マリアージュフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマス ソング</span><span class="pc-sub">マリアージュフレール</span></span><span class="pc-price">4,968円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p61" data-group="tea" data-avail="buy" data-brand="マリアージュフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ノエル ラプソディー</span><span class="pc-sub">マリアージュフレール</span></span><span class="pc-price">6,696円</span></button>
+<button type="button" class="pcard" data-detail="detail-p5" data-group="tea" data-avail="buy" data-brand="TWG Tea" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">レッドクリスマスティー</span><span class="pc-sub">TWG Tea</span></span><span class="pc-price">4,968円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p6" data-group="tea" data-avail="buy" data-brand="TWG Tea" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ジョイ オブ クリスマスティー</span><span class="pc-sub">TWG Tea</span></span><span class="pc-price">2,916円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p7" data-group="tea" data-avail="buy" data-brand="TWG Tea" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">トゥエルフスナイト アドベントカレンダー</span><span class="pc-sub">TWG Tea</span></span><span class="pc-price">21,600円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p46" data-group="tea" data-avail="buy" data-brand="TWG Tea" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ティーテディ テイスター</span><span class="pc-sub">TWG Tea</span></span><span class="pc-price">16,200円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p8" data-group="tea" data-avail="buy" data-brand="TEAPOND" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスストーリー</span><span class="pc-sub">TEAPOND</span></span><span class="pc-price">486円〜2,484円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p9" data-group="tea" data-avail="buy" data-brand="TEAPOND" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマス＆ニューイヤーズ ホリデーティーカレンダー2026-2027</span><span class="pc-sub">TEAPOND</span></span><span class="pc-price">3,132円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p10" data-group="tea" data-avail="buy" data-brand="TEAPOND" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ティーバッグセレクション クリスマスコレクション</span><span class="pc-sub">TEAPOND <span class="pc-tag soldout">売り切れ</span></span></span><span class="pc-price">1,944円／4,644円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p11" data-group="tea" data-avail="buy" data-brand="クスミティー" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ブルームーン</span><span class="pc-sub">クスミティー</span></span><span class="pc-price">5,400円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p12" data-group="tea" data-avail="buy" data-brand="クスミティー" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ル・デセール</span><span class="pc-sub">クスミティー</span></span><span class="pc-price">4,968円／3,240円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p13" data-group="tea" data-avail="buy" data-brand="クスミティー" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ツァレブナ</span><span class="pc-sub">クスミティー</span></span><span class="pc-price">4,968円／3,240円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p14" data-group="tea" data-avail="buy" data-brand="クスミティー" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">グロッグ</span><span class="pc-sub">クスミティー</span></span><span class="pc-price">3,240円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p15" data-group="tea" data-avail="buy" data-brand="クスミティー" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">アドベントカレンダー2026</span><span class="pc-sub">クスミティー</span></span><span class="pc-price">12,960円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p16" data-group="tea" data-avail="buy" data-brand="クスミティー" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ホリデー ミニコフレ</span><span class="pc-sub">クスミティー</span></span><span class="pc-price">2,160円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p17" data-group="tea" data-avail="buy" data-brand="ダマンフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスティー（クリスマスティールージュ）</span><span class="pc-sub">ダマンフレール</span></span><span class="pc-price">5,184円／4,320円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p18" data-group="tea" data-avail="buy" data-brand="ダマンフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ノエル ア パリ（NOËL À PARIS）</span><span class="pc-sub">ダマンフレール</span></span><span class="pc-price">5,184円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p19" data-group="tea" data-avail="buy" data-brand="ダマンフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">アドベントカレンダー2026</span><span class="pc-sub">ダマンフレール <span class="pc-tag soldout">売り切れ</span></span></span><span class="pc-price">9,720円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p62" data-group="tea" data-avail="buy" data-brand="ダマンフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ルイボスノエル</span><span class="pc-sub">ダマンフレール</span></span><span class="pc-price">5,184円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p63" data-group="tea" data-avail="buy" data-brand="ダマンフレール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスティー ティザーヌ</span><span class="pc-sub">ダマンフレール</span></span><span class="pc-price">4,320円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p20" data-group="tea" data-avail="buy" data-brand="ロンネフェルト" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">グリューワインティー</span><span class="pc-sub">ロンネフェルト</span></span><span class="pc-price">2,500円〜2,900円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p21" data-group="tea" data-avail="buy" data-brand="ロンネフェルト" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">レッドベイクドアップル</span><span class="pc-sub">ロンネフェルト</span></span><span class="pc-price">同価格帯</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p22" data-group="tea" data-avail="buy" data-brand="ロンネフェルト" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ウィンターハーモニー</span><span class="pc-sub">ロンネフェルト</span></span><span class="pc-price">価格未確認</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p23" data-group="tea" data-avail="buy" data-brand="ハーニー＆サンズ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ホリデー</span><span class="pc-sub">ハーニー＆サンズ</span></span><span class="pc-price">4,536円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p24" data-group="tea" data-avail="buy" data-brand="ハーニー＆サンズ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">セレブレーション</span><span class="pc-sub">ハーニー＆サンズ</span></span><span class="pc-price">4,536円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p25" data-group="tea" data-avail="buy" data-brand="ハーニー＆サンズ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ホワイト・クリスマス</span><span class="pc-sub">ハーニー＆サンズ</span></span><span class="pc-price">4,536円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p26" data-group="tea" data-avail="buy" data-brand="ハーニー＆サンズ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ジンジャーブレッド・フェスティバル</span><span class="pc-sub">ハーニー＆サンズ</span></span><span class="pc-price">4,536円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p27" data-group="tea" data-avail="buy" data-brand="ハーニー＆サンズ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ナットクラッカー</span><span class="pc-sub">ハーニー＆サンズ</span></span><span class="pc-price">4,536円／1,512円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p47" data-group="tea" data-avail="buy" data-brand="ハーニー＆サンズ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">アドベント・カレンダー2026</span><span class="pc-sub">ハーニー＆サンズ</span></span><span class="pc-price">9,720円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p48" data-group="tea" data-avail="buy" data-brand="ハーニー＆サンズ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クッキー＆クリーム</span><span class="pc-sub">ハーニー＆サンズ</span></span><span class="pc-price">4,536円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p28" data-group="tea" data-avail="buy" data-brand="フォートナム＆メイソン" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマススパイスティー（クリスマス ブラックティー）</span><span class="pc-sub">フォートナム＆メイソン</span></span><span class="pc-price">7,344円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p29" data-group="tea" data-avail="buy" data-brand="フォートナム＆メイソン" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマス ハーブティー（アップル＆シナモン）</span><span class="pc-sub">フォートナム＆メイソン</span></span><span class="pc-price">5,400円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p59" data-group="tea" data-avail="buy" data-brand="フォートナム＆メイソン" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマス スパイスグリーンティー</span><span class="pc-sub">フォートナム＆メイソン</span></span><span class="pc-price">5,940円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p49" data-group="tea" data-avail="buy" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスティー 2026 ～ブッシュ ド ノエル～</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">1,500円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p50" data-group="tea" data-avail="buy" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">キャロル</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">1,200円／1,000円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p51" data-group="tea" data-avail="buy" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ジングルベル</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">1,200円／1,000円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p52" data-group="tea" data-avail="buy" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ホワイトクリスマス</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">1,250円／1,100円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p53" data-group="tea" data-avail="buy" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">デカフェ・キャロル</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">1,100円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p54" data-group="tea" data-avail="buy" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ティーバッグセット 5種</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">850円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p55" data-group="tea" data-avail="buy" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">カランドリエ・ドゥ・ラヴァン 2026</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">12,000円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p71" data-group="tea" data-avail="buy" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ジョワイユ・ノエル</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">790円〜1,130円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p72" data-group="tea" data-avail="buy" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">オレンジポマンダー</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">790円〜1,080円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p73" data-group="tea" data-avail="buy" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスリース</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">750円〜1,080円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p56" data-group="tea" data-avail="buy" data-brand="カルディ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">トワイニング アドベントティー カレンダー</span><span class="pc-sub">カルディ</span></span><span class="pc-price">2,138円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p57" data-group="tea" data-avail="buy" data-brand="カルディ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ジャンナッツ クリスマスブレンド2026</span><span class="pc-sub">カルディ</span></span><span class="pc-price">1,782円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p64" data-group="tea" data-avail="buy" data-brand="Uf-fu" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">Noël 2026 Winter</span><span class="pc-sub">Uf-fu</span></span><span class="pc-price">2,160円〜3,564円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p65" data-group="tea" data-avail="buy" data-brand="リーフルダージリンハウス" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスホーリー</span><span class="pc-sub">リーフルダージリンハウス</span></span><span class="pc-price">1,728円／2,052円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p66" data-group="tea" data-avail="buy" data-brand="カレルチャペック" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスアールグレイ</span><span class="pc-sub">カレルチャペック</span></span><span class="pc-price">1,404円／810円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p67" data-group="tea" data-avail="buy" data-brand="カレルチャペック" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ホリーミルクティー</span><span class="pc-sub">カレルチャペック</span></span><span class="pc-price">1,404円／810円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p68" data-group="tea" data-avail="buy" data-brand="NAVARASA" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスオレンジ</span><span class="pc-sub">NAVARASA</span></span><span class="pc-price">1,188円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p69" data-group="tea" data-avail="buy" data-brand="NAVARASA" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスアップル</span><span class="pc-sub">NAVARASA</span></span><span class="pc-price">1,188円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p70" data-group="tea" data-avail="buy" data-brand="NAVARASA" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスシャンパーニュ</span><span class="pc-sub">NAVARASA</span></span><span class="pc-price">1,296円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p74" data-group="tea" data-avail="buy" data-brand="amsu tea" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスブレンド2026</span><span class="pc-sub">amsu tea</span></span><span class="pc-price">1,188円／1,728円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p75" data-group="tea" data-avail="buy" data-brand="ティーメーカーズ・オブ・ロンドン" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマス・ティー・ブレンド</span><span class="pc-sub">ティーメーカーズ・オブ・ロンドン</span></span><span class="pc-price">3,499円／3,799円</span></button>
+<button type="button" class="pcard" data-detail="detail-p30" data-group="tea" data-avail="other" data-brand="ニナス" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">マリー・アントワネットティー（定番）</span><span class="pc-sub">ニナス <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">3,240円前後</span></button>
+<button type="button" class="pcard" data-detail="detail-p31" data-group="tea" data-avail="other" data-brand="ニナス" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">Royal box for tea（定番）</span><span class="pc-sub">ニナス <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">1,728円前後</span></button>
+<button type="button" class="pcard" data-detail="detail-p32" data-group="tea" data-avail="other" data-brand="ニナス" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ロイヤル マロン ティー</span><span class="pc-sub">ニナス <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">2,916円前後</span></button>
+<button type="button" class="pcard" data-detail="detail-p33" data-group="tea" data-avail="other" data-brand="ラデュレ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">2026年クリスマス限定の茶葉商品</span><span class="pc-sub">ラデュレ <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">確認できず</span></button>
+<button type="button" class="pcard" data-detail="detail-p34" data-group="tea" data-avail="other" data-brand="ウエッジウッド" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ワイルド ストロベリー ティーバッグ（定番）</span><span class="pc-sub">ウエッジウッド <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">2,160円／3,240円</span></button>
+<button type="button" class="pcard" data-detail="detail-p35" data-group="tea" data-avail="other" data-brand="ウエッジウッド" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">2026年クリスマス限定ブレンド</span><span class="pc-sub">ウエッジウッド <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">確認できず</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p36" data-group="tea" data-avail="other" data-brand="エディアール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ティーバッグ詰合せ（定番）</span><span class="pc-sub">エディアール <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">3,240円／5,400円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p37" data-group="tea" data-avail="other" data-brand="エディアール" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">2026年クリスマス限定未確認</span><span class="pc-sub">エディアール <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">3,780円（セール3,024円）</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p38" data-group="tea" data-avail="other" data-brand="ル・パレ・デ・テ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">テ・セレスト（Thé Céleste）</span><span class="pc-sub">ル・パレ・デ・テ <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">€13.50</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p39" data-group="tea" data-avail="other" data-brand="ル・パレ・デ・テ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">N°25 シリーズ</span><span class="pc-sub">ル・パレ・デ・テ <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">各 €12.50</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p40" data-group="tea" data-avail="other" data-brand="ル・パレ・デ・テ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">アドベントカレンダー2026</span><span class="pc-sub">ル・パレ・デ・テ <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">€29／$39.90</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p41" data-group="tea" data-avail="other" data-brand="ベッジュマン＆バートン" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">Christmas Tea（海外2026年限定缶「Cœur d&#x27;Amour」）</span><span class="pc-sub">ベッジュマン＆バートン <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">34 CHF</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p42" data-group="tea" data-avail="other" data-brand="ベッジュマン＆バートン" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">Il était une fois Noël（黒／緑）</span><span class="pc-sub">ベッジュマン＆バートン <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">海外価格</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p43" data-group="tea" data-avail="other" data-brand="ベッジュマン＆バートン" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">Rooibos de Noël</span><span class="pc-sub">ベッジュマン＆バートン <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">海外価格</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p44" data-group="tea" data-avail="other" data-brand="ベッジュマン＆バートン" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">コフレ L&#x27;Enchanté</span><span class="pc-sub">ベッジュマン＆バートン <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">€45.50</span></button>
+<button type="button" class="pcard extra" data-detail="detail-p45" data-group="tea" data-avail="other" data-brand="サンダルフォー" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">紅茶について</span><span class="pc-sub">サンダルフォー <span class="pc-tag">定番・海外</span></span></span><span class="pc-price">日本正規購入不可</span></button>
+        </div>
+        <button type="button" class="more-btn" data-more="tea">すべて見る（全60件）</button>
+        <button type="button" class="layer-btn" data-layer-go="other">定番・海外のクリスマス商品も見てみる →<span class="lb-sub">2026年限定が未確認の定番品・海外のみの商品 16件</span></button>
+      </section>
+
+      <section class="panel" data-panel="sweets" aria-labelledby="tab-sweets-label">
+        <div class="panel-head">
+          <h2>お菓子</h2>
+        </div>
+        <div class="filter-bar">
+          <label class="f-field f-search"><span class="f-label">キーワードで探す</span><input type="search" class="f-input" data-search="sweets" placeholder="商品名・ブランドで探す" autocomplete="off"></label>
+          <label class="f-field"><span class="f-label">お店・ブランド</span><select class="f-select" data-brand-select="sweets" aria-label="お店・ブランドで絞り込み">
+<option value="all">すべてのお店・ブランド</option>
+<option value="無印良品">無印良品（7）</option>
+<option value="カルディ">カルディ（5）</option>
+<option value="成城石井">成城石井（4）</option>
+<option value="ルピシア">ルピシア（2）</option>
+<option value="デメル">デメル（4）</option>
+          </select></label>
+          <label class="f-field"><span class="f-label">並び替え</span><select class="f-select" data-sort-select="sweets" aria-label="並び替え">
+            <option value="newest" selected>新しい順</option>
+            <option value="default">おすすめ順</option>
+            <option value="price-asc">価格が安い順</option>
+            <option value="price-desc">価格が高い順</option>
+            <option value="brand">ブランド順</option>
+          </select></label>
+        </div>
+        <p class="count-line" data-count="sweets" aria-live="polite"></p>
+        <div class="pgrid" data-grid="sweets">
+<button type="button" class="pcard" data-detail="detail-s0" data-group="sweets" data-brand="無印良品" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスの伝統菓子 シュトーレン</span><span class="pc-sub">無印良品</span></span><span class="pc-price">1,200円</span></button>
+<button type="button" class="pcard" data-detail="detail-s1" data-group="sweets" data-brand="カルディ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">キューブシュトレン（8個入り）</span><span class="pc-sub">カルディ <span class="pc-tag soldout">オンライン完売</span></span></span><span class="pc-price">537円</span></button>
+<button type="button" class="pcard" data-detail="detail-s2" data-group="sweets" data-brand="成城石井" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">スパイス香るイチジクとプルーンのシュトーレン～バニラマジパン入り～</span><span class="pc-sub">成城石井</span></span><span class="pc-price">3,338円</span></button>
+<button type="button" class="pcard" data-detail="detail-s3" data-group="sweets" data-brand="無印良品" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマス スペキュロス</span><span class="pc-sub">無印良品</span></span><span class="pc-price">290円</span></button>
+<button type="button" class="pcard" data-detail="detail-s5" data-group="sweets" data-brand="成城石井" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">5種ドライフルーツのプチシュトーレン（4個）</span><span class="pc-sub">成城石井</span></span><span class="pc-price">854円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s6" data-group="sweets" data-brand="無印良品" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスドーナツ レーズン＆アップル</span><span class="pc-sub">無印良品</span></span><span class="pc-price">490円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s7" data-group="sweets" data-brand="カルディ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ヤコブセン ヴィンテージクリスマス バタークッキー</span><span class="pc-sub">カルディ</span></span><span class="pc-price">537円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s8" data-group="sweets" data-brand="成城石井" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">自家製マジパン入り5種ドライフルーツのシュトーレン</span><span class="pc-sub">成城石井</span></span><span class="pc-price">1,934円／3,122円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s9" data-group="sweets" data-brand="無印良品" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ブールドネージュ／いちごのブールドネージュ（クリスマスデザイン）</span><span class="pc-sub">無印良品</span></span><span class="pc-price">各290円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s10" data-group="sweets" data-brand="カルディ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">カーラ チョコカレンダー（ヨゼフ・ラダデザイン）</span><span class="pc-sub">カルディ <span class="pc-tag soldout">オンライン完売</span></span></span><span class="pc-price">598円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s11" data-group="sweets" data-brand="成城石井" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">イタリア産マロンのショコラシュトーレン</span><span class="pc-sub">成城石井</span></span><span class="pc-price">3,554円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s12" data-group="sweets" data-brand="無印良品" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">【大袋】塩チョコスティックパイ（クリスマスデザイン）</span><span class="pc-sub">無印良品</span></span><span class="pc-price">420円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s13" data-group="sweets" data-brand="カルディ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスぱっちんポーチ（チョコレート入り）</span><span class="pc-sub">カルディ <span class="pc-tag soldout">オンライン完売</span></span></span><span class="pc-price">各484円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s15" data-group="sweets" data-brand="カルディ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマスポシェット シマエナガ（マシュマロ入り）</span><span class="pc-sub">カルディ <span class="pc-tag soldout">オンライン完売</span></span></span><span class="pc-price">858円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s16" data-group="sweets" data-brand="無印良品" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマス てんさい糖ビスケット／オーナメントビスケット</span><span class="pc-sub">無印良品</span></span><span class="pc-price">各120円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s17" data-group="sweets" data-brand="無印良品" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリスマス カラフルチョコ／クリスマス つぶグミ</span><span class="pc-sub">無印良品</span></span><span class="pc-price">各120円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s18" data-group="sweets" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ロンポワン クリスマスティー 2026 ～ブッシュドノエル～ クッキー</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">420円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s19" data-group="sweets" data-brand="ルピシア" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">2026冬 焼き菓子と紅茶のセット</span><span class="pc-sub">ルピシア</span></span><span class="pc-price">2,500円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s20" data-group="sweets" data-brand="デメル" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">デメルアドヴェントカレンダー</span><span class="pc-sub">デメル</span></span><span class="pc-price">16,740円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s21" data-group="sweets" data-brand="デメル" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリストシュトーレン</span><span class="pc-sub">デメル</span></span><span class="pc-price">3,888円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s22" data-group="sweets" data-brand="デメル" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">クリストショコラ</span><span class="pc-sub">デメル</span></span><span class="pc-price">4,320円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s23" data-group="sweets" data-brand="デメル" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">トリュフ（クリスマスラベル）</span><span class="pc-sub">デメル</span></span><span class="pc-price">2,160円〜7,020円</span></button>
+        </div>
+        <button type="button" class="more-btn" data-more="sweets">すべて見る（全22件）</button>
+      </section>
+
+      <section class="panel" data-panel="drinks" aria-labelledby="tab-drinks-label">
+        <div class="panel-head">
+          <h2>飲み物</h2>
+        </div>
+        <div class="filter-bar">
+          <label class="f-field f-search"><span class="f-label">キーワードで探す</span><input type="search" class="f-input" data-search="drinks" placeholder="商品名・ブランドで探す" autocomplete="off"></label>
+          <label class="f-field"><span class="f-label">お店・ブランド</span><select class="f-select" data-brand-select="drinks" aria-label="お店・ブランドで絞り込み">
+<option value="all">すべてのお店・ブランド</option>
+<option value="カルディコーヒーファーム">カルディコーヒーファーム（1）</option>
+<option value="酒販店・ワインショップ">酒販店・ワインショップ（1）</option>
+<option value="Amazon.co.jp・酒販店">Amazon.co.jp・酒販店（1）</option>
+<option value="ヨドバシ.com">ヨドバシ.com（2）</option>
+<option value="カルディ">カルディ（1）</option>
+<option value="無印良品">無印良品（1）</option>
+          </select></label>
+          <label class="f-field"><span class="f-label">並び替え</span><select class="f-select" data-sort-select="drinks" aria-label="並び替え">
+            <option value="newest" selected>新しい順</option>
+            <option value="default">おすすめ順</option>
+            <option value="price-asc">価格が安い順</option>
+            <option value="price-desc">価格が高い順</option>
+            <option value="brand">ブランド順</option>
+          </select></label>
+        </div>
+        <p class="count-line" data-count="drinks" aria-live="polite"></p>
+        <div class="pgrid" data-grid="drinks">
+<button type="button" class="pcard" data-detail="detail-w0" data-group="drinks" data-brand="カルディコーヒーファーム" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ラプンツェル グリューワイン（赤／白）250ml</span><span class="pc-sub">カルディコーヒーファーム</span></span><span class="pc-price">1,580円〜</span></button>
+<button type="button" class="pcard" data-detail="detail-w1" data-group="drinks" data-brand="酒販店・ワインショップ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">シュテルンターラー グリューワイン 1,000ml</span><span class="pc-sub">酒販店・ワインショップ</span></span><span class="pc-price">1,800円〜</span></button>
+<button type="button" class="pcard" data-detail="detail-w2" data-group="drinks" data-brand="Amazon.co.jp・酒販店" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">モーゼルランド グリューワイン（赤／白）750ml</span><span class="pc-sub">Amazon.co.jp・酒販店</span></span><span class="pc-price">1,939円〜</span></button>
+<button type="button" class="pcard" data-detail="detail-w3" data-group="drinks" data-brand="ヨドバシ.com" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">グートロイトハウス グリューワイン 1,000ml</span><span class="pc-sub">ヨドバシ.com</span></span><span class="pc-price">1,410円〜</span></button>
+<button type="button" class="pcard" data-detail="detail-w4" data-group="drinks" data-brand="ヨドバシ.com" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">カトレンブルガー チェリー グリューワイン 750ml</span><span class="pc-sub">ヨドバシ.com</span></span><span class="pc-price">1,300円〜</span></button>
+<button type="button" class="pcard" data-detail="detail-s4" data-group="drinks" data-brand="カルディ" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">ノエル（焙煎珈琲）200g</span><span class="pc-sub">カルディ <span class="pc-tag soldout">オンライン完売</span></span></span><span class="pc-price">1,382円</span></button>
+<button type="button" class="pcard extra" data-detail="detail-s14" data-group="drinks" data-brand="無印良品" aria-haspopup="dialog"><span class="pc-main"><span class="pc-name">季節のコーヒー 冬ブレンド ドリップ（個装販売）</span><span class="pc-sub">無印良品</span></span><span class="pc-price">150円</span></button>
+        </div>
+        <button type="button" class="more-btn" data-more="drinks">すべて見る（全7件）</button>
+        <p class="alcohol-note">グリューワインは酒類です（20歳未満は購入不可）。ノンアルコールで楽しみたい場合は、紅茶タブのロンネフェルト「グリューワインティー」やクスミティー「グロッグ」が同じ香りの方向性です。</p>
+      </section>
+
+      <!-- ===== タイムライン ===== -->
+      <section class="panel" data-panel="timeline" aria-labelledby="tab-timeline-label">
+        <div class="panel-head">
+          <h2>タイムライン</h2>
+        </div>
+        <div class="tl-list">
+<div class="tl-item plain"><span class="tl-date">2026年12月19日<span class="tl-tag">更新</span></span><span class="tl-head">カルディの5商品が公式オンラインストアで完売に、紅茶2商品はカートにて10％OFF</span><span class="tl-sub">カルディのキューブシュトレン、カーラ チョコカレンダー、クリスマスぱっちんポーチ、クリスマスポシェット シマエナガ、ノエル（焙煎珈琲）が公式オンラインストアで完売になりました（2026年12月19日確認、店舗在庫は未確認）。カルディのトワイニング アドベントティー カレンダーとジャンナッツ クリスマスブレンド2026は、オンラインストア限定で12月25日10:00までカートにて10％OFFです。</span></div>
+<div class="tl-item plain"><span class="tl-date">2026年12月16日<span class="tl-tag">更新</span></span><span class="tl-head">TEAPOND「ティーバッグセレクション クリスマスコレクション」が売り切れに</span><span class="tl-sub">TEAPOND ティーバッグセレクション クリスマスコレクション8種入り（1,944円）は、公式クリスマスページで品切れになりました（2026年12月16日確認）。価格は1,944円のままです。</span></div>
+<div class="tl-item plain"><span class="tl-date">2026年12月13日<span class="tl-tag">更新</span></span><span class="tl-head">ダマンフレール「アドベントカレンダー2026」が再び売り切れ、ハーニー＆サンズ「ホワイト・クリスマス」は在庫ありに</span><span class="tl-sub">ダマンフレール アドベントカレンダー2026（9,720円）は日本公式ストアで再び売り切れ（SOLD OUT）になりました。ハーニー＆サンズ ホワイト・クリスマス30サシェ入り缶（4,536円）は公式ページで在庫ありに戻り、販売中です（いずれも2026年12月13日確認）。</span></div>
+<div class="tl-item plain"><span class="tl-date">2026年12月10日<span class="tl-tag">更新</span></span><span class="tl-head">ダマンフレール「アドベントカレンダー2026」が再入荷</span><span class="tl-sub">ダマンフレール アドベントカレンダー2026が日本公式ストアで再入荷しました（9,720円・残り3点、購入可）。ハーニー＆サンズ ホワイト・クリスマスは引き続き売り切れです。クスミティー・TEAPONDは価格変更なし。</span></div>
+<div class="tl-item plain"><span class="tl-date">2026年12月7日<span class="tl-tag">更新</span></span><span class="tl-head">紅茶にティーメーカーズ・オブ・ロンドンを追加</span><span class="tl-sub">ティーメーカーズ・オブ・ロンドン『クリスマス・ティー・ブレンド』（ティーバッグ20袋入り3,499円／リーフティー125g 3,799円、冬季限定）を紅茶に追加しました。ダマンフレール アドベントカレンダー2026は引き続き売り切れで、訳あり品（8,262円）は残り3点です（12月7日確認）。カルディ公式オンラインは確認でき、ノエル（焙煎珈琲）200gは1,382円のままです。</span></div>
+<div class="tl-item plain"><span class="tl-date">2026年12月3日<span class="tl-tag">更新</span></span><span class="tl-head">ダマンフレール「アドベントカレンダー2026」が売り切れに。お菓子に6件追加</span><span class="tl-sub">ダマンフレール アドベントカレンダー2026は日本公式ストアで売り切れ（訳あり品8,262円が残り2点あり）。TWG ティーテディ テイスターは公式オンラインストアで見つからず確認不可（サロン＆ブティックは未確認）。お菓子にルピシアのロンポワンクッキー（420円）と「2026冬 焼き菓子と紅茶のセット」（2,500円）、DEMELのクリスマス商品4件を追加しました。カルディ公式オンラインは混雑で確認できず、カルディ商品は11月30日時点のままです。</span></div>
+<button type="button" class="tl-item" data-detail="detail-p5" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年12月1日<span class="tl-tag">予定</span></span><span class="tl-head">TWG Tea が価格改定を予告（約5〜22％）</span><span class="tl-sub">この日からの改定予告が、TWGの2026年限定の案内に記載されています。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<div class="tl-item plain"><span class="tl-date">2026年11月30日<span class="tl-tag">更新</span></span><span class="tl-head">ハーニー＆サンズ ホワイト・クリスマス（30サシェ・4,536円）が売り切れになりました</span><span class="tl-sub">その他の掲載商品は価格・販売状況に変更なし。</span></div>
+<div class="tl-item plain"><span class="tl-date">2026年11月27日<span class="tl-tag">更新</span></span><span class="tl-head">note記事「2026クリスマス限定紅茶まとめ」から紅茶17件を追加</span><span class="tl-sub">マリアージュ フレール「ノエル オーヴァー ザ レインボー」（80g特別装丁缶・5,940円）、「クリスマス ソング」「ノエル ラプソディー」、フォートナム＆メイソン「クリスマス スパイスグリーンティー」、ダマンフレール「ルイボスノエル」「クリスマスティー ティザーヌ」、ルピシア「ジョワイユ・ノエル」「オレンジポマンダー」「クリスマスリース」と、新ブランドのUf-fu、リーフルダージリンハウス、カレルチャペック、NAVARASA、amsu teaを追加しました。同記事に載っている既存掲載の紅茶には、詳細に出典としてnote記事へのリンクを追加しています。価格は2026年11月時点の調査価格です。</span></div>
+<div class="tl-item plain"><span class="tl-date">2026年11月23日<span class="tl-tag">更新</span></span><span class="tl-head">ルピシアを新規追加、3ブランドに新商品を追加</span><span class="tl-sub">紅茶の一覧に新ブランド「ルピシア」（クリスマスティー 2026 ～ブッシュ ド ノエル～、キャロル、ジングルベル、ホワイトクリスマス、デカフェ・キャロル、ティーバッグセット 5種、カランドリエ・ドゥ・ラヴァン 2026の7商品）を追加。あわせてハーニー＆サンズに「アドベント・カレンダー2026」「クッキー＆クリーム」、TWG Teaに「ティーテディ テイスター」、カルディで買えるクリスマスティーとして「トワイニング アドベントティー カレンダー」「ジャンナッツ クリスマスブレンド2026」を追加しました。既存掲載商品の価格・販売状況も公式ページで再確認し、変更はありませんでした。</span></div>
+<div class="tl-item plain"><span class="tl-date">2026年11月22日<span class="tl-tag">更新</span></span><span class="tl-head">「お菓子・飲み物」タブを追加</span><span class="tl-sub">クリスマスティー以外の欄として、無印良品・カルディ・成城石井の2026年クリスマス限定のお菓子と飲み物（全18件）を追加しました。下のタブ「お菓子・飲み物」から見られます。</span></div>
+<button type="button" class="tl-item" data-detail="detail-p7" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月19日</span><span class="tl-head">TWG アドベントカレンダーが全国サロン＆ブティックでも販売へ</span><span class="tl-sub">SPUR（2026-11-13）の案内では11月19日より店頭販売。東急系公式案内の「オンライン限定」とは食い違いあり。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p16" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月19日</span><span class="tl-head">クスミティー「ホリデー ミニコフレ」発売</span><span class="tl-sub">ブルームーン／ル・デセール／ツァレブナのミニ缶3種×各3個、2,160円。公式ページでは11月19日発売。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p8" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月17日</span><span class="tl-head">この調査の確認日</span><span class="tl-sub">TEAPOND公式クリスマスページ（10商品掲載）と、クスミティー公式 HOLIDAY COLLECTION 2026 を実ページで確認した日。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p3" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月13日</span><span class="tl-head">SPURが2026年アドベント特集を公開</span><span class="tl-sub">マリアージュフレールのアドベントカレンダーなどの出典記事が公開された日。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p17" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月11日</span><span class="tl-head">ダマンフレール 2026年限定がスタート</span><span class="tl-sub">クリスマスティー（ルージュ）やノエル ア パリなど、2026年限定は11月11日スタート。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p11" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月6日</span><span class="tl-head">クスミティー 2026年コレクション発売</span><span class="tl-sub">テーマは「Le Cabinet de Voyance 〜占い師の小部屋〜」。ブルームーン、ル・デセール、ツァレブナ、グロッグなど。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p5" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月5日</span><span class="tl-head">TWG Tea 2026年限定 販売開始</span><span class="tl-sub">レッドクリスマスティー、ジョイ オブ クリスマスティー、アドベントカレンダーなど。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p37" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月4日</span><span class="tl-head">三越伊勢丹「外国展のクリスマス」2026ページにエディアール掲載</span><span class="tl-sub">HEDIARDのまとめ買い対象品（3,780円／セール3,024円）が掲載。クリスマス限定ティーセットかは商品名からは未確認。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p28" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月1日</span><span class="tl-head">フォートナム＆メイソン クリスマススパイスティーの店頭販売開始</span><span class="tl-sub">伊勢丹新宿店 本館地下1階フードステージで販売（12月25日まで、なくなり次第終了）。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p9" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月1日</span><span class="tl-head">TEAPOND「ホリデーティーカレンダー2026-2027」発売</span><span class="tl-sub">ティーバッグ12種×各1個（12月23日〜1月3日の日付入り）、3,132円。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p23" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年11月1日</span><span class="tl-head">ハーニー＆サンズ「ホリデーコレクション2026」発売</span><span class="tl-sub">ホリデー、セレブレーション、ホワイト・クリスマスなど各4,536円。なくなり次第終了。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-w0" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年10月31日</span><span class="tl-head">カルディ「グリューワインセット（白）」販売開始</span><span class="tl-sub">耐熱グラス付き・数量限定で店舗＋オンライン販売（1,580円）。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p3" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年10月31日時点</span><span class="tl-head">マリアージュフレール 一部アドベントに売り切れ表示</span><span class="tl-sub">ノエル マジェステ／インペリアルは10月31日時点で売り切れ表示。同日時点の価格でノエル系を確認。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+<button type="button" class="tl-item" data-detail="detail-p33" data-group="timeline" aria-haspopup="dialog"><span class="tl-date">2026年10月19日</span><span class="tl-head">ラデュレ クリスマスコレクション2026 公式リリース</span><span class="tl-sub">アドベントカレンダーやマカロン等が中心で、クリスマス限定の茶葉商品は掲載されていなかった。</span><span class="tl-open">対象商品の詳細を見る</span></button>
+        </div>
+      </section>
+
+      <footer>
+        <p>調査日：2026年12月19日。価格は特記なき限り税込・調査時点のもの。各商品の出典リンクは、商品をタップした詳細の中にあります。</p>
+      </footer>
+
+    </div>
+
+    <!-- ===== bottom tab bar ===== -->
+    <nav class="tabbar" aria-label="表示の切り替え">
+      <div class="tabbar-inner" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-tea-label" data-tab="tea" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
+          紅茶<span class="tab-dot"></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-sweets-label" data-tab="sweets" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>
+          お菓子<span class="tab-dot"></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-drinks-label" data-tab="drinks" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 2.57-1.5 7.43a2 2 0 0 1-1.96 1.57H8.46A2 2 0 0 1 6.5 10L5 2.57"/></svg>
+          飲み物<span class="tab-dot"></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-timeline-label" data-tab="timeline" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          タイムライン<span class="tab-dot"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===== detail sheet ===== -->
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="詳細" hidden>
+      <div class="sheet-bar">
+        <span class="pos" id="sheetPos"></span>
+        <button type="button" class="bar-btn" id="sheetPrev">← 前</button>
+        <button type="button" class="bar-btn" id="sheetNext">次 →</button>
+        <button type="button" class="bar-btn" id="sheetClose">閉じる</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+      <p class="sheet-hint">左右スワイプでも前後の項目へ移動できます</p>
+    </div>
+
+    <!-- ===== detail stores (full original content, shown in the sheet) ===== -->
+<div class="detail-store" id="detail-p0" hidden>
+<p class="d-brand">マリアージュフレール<span class="d-en">Mariage Frères</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ノエル ロワイヤル</h3>
+<p class="d-price">4,968円</p>
+<p class="item-desc">フレーバード紅茶、80g・特別装丁缶。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋実店舗（銀座・新宿・青山ほか、百貨店内店舗）。楽天市場に公式店はなく、シャディ等のギフト店が定価で扱う。</p>
+<p class="src">出典：<a href="https://maison-lilasblanc.com/mariage-freres/" target="_blank" rel="noopener">maison-lilasblanc.com（公式取扱店・2026年10月31日時点の価格）</a>／<a href="https://spur.hpplus.jp/lifestyle/news/2026-11-13-B8R-fg/" target="_blank" rel="noopener">SPUR 2026年アドベント特集</a></p>
+</div>
+<div class="detail-store" id="detail-p1" hidden>
+<p class="d-brand">マリアージュフレール<span class="d-en">Mariage Frères</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ノエル プリンシエ</h3>
+<p class="d-price">4,968円</p>
+<p class="item-desc">フレーバード緑茶、80g・特別装丁缶。ヴァニラ、ベルガモット、赤い実のフルーツ。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋実店舗（銀座・新宿・青山ほか、百貨店内店舗）。楽天市場に公式店はなく、シャディ等のギフト店が定価で扱う。</p>
+<p class="src">出典：<a href="https://maison-lilasblanc.com/mariage-freres/" target="_blank" rel="noopener">maison-lilasblanc.com（公式取扱店・2026年10月31日時点の価格）</a>／<a href="https://spur.hpplus.jp/lifestyle/news/2026-11-13-B8R-fg/" target="_blank" rel="noopener">SPUR 2026年アドベント特集</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p2" hidden>
+<p class="d-brand">マリアージュフレール<span class="d-en">Mariage Frères</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ノエル イン ラヴ</h3>
+<p class="d-price">6,696円</p>
+<p class="item-desc">青茶ティーバッグ30個。ヘーゼルナッツ、柑橘、砂糖漬けフルーツ。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋実店舗（銀座・新宿・青山ほか、百貨店内店舗）。楽天市場に公式店はなく、シャディ等のギフト店が定価で扱う。</p>
+<p class="src">出典：<a href="https://maison-lilasblanc.com/mariage-freres/" target="_blank" rel="noopener">maison-lilasblanc.com（公式取扱店・2026年10月31日時点の価格）</a>／<a href="https://spur.hpplus.jp/lifestyle/news/2026-11-13-B8R-fg/" target="_blank" rel="noopener">SPUR 2026年アドベント特集</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p3" hidden>
+<p class="d-brand">マリアージュフレール<span class="d-en">Mariage Frères</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">アドヴェントカレンダー ノエル ラッキー</h3>
+<p class="d-price">17,280円</p>
+<p class="item-desc">25銘柄のモスリンティーバッグ入り。同ロワイヤルは15,660円。ノエル マジェステ／インペリアルは10月31日時点で<span class="soldout">売り切れ表示</span>。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋実店舗（銀座・新宿・青山ほか、百貨店内店舗）。楽天市場に公式店はなく、シャディ等のギフト店が定価で扱う。</p>
+<p class="src">出典：<a href="https://maison-lilasblanc.com/mariage-freres/" target="_blank" rel="noopener">maison-lilasblanc.com（公式取扱店・2026年10月31日時点の価格）</a>／<a href="https://spur.hpplus.jp/lifestyle/news/2026-11-13-B8R-fg/" target="_blank" rel="noopener">SPUR 2026年アドベント特集</a></p>
+</div>
+<div class="detail-store" id="detail-p4" hidden>
+<p class="d-brand">マリアージュフレール<span class="d-en">Mariage Frères</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">エスプリ ド ノエル</h3>
+<p class="d-price">5,184円／5,508円</p>
+<p class="item-desc">通年品だが冬の本命。紅茶100g缶 5,184円／ティーバッグ30個 5,508円。リンゴ・シナモン・アーモンド・ヴァニラで「一年中クリスマス気分」。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋実店舗（銀座・新宿・青山ほか、百貨店内店舗）。楽天市場に公式店はなく、シャディ等のギフト店が定価で扱う。</p>
+<p class="src">出典：<a href="https://maison-lilasblanc.com/mariage-freres/" target="_blank" rel="noopener">maison-lilasblanc.com（公式取扱店・2026年10月31日時点の価格）</a>／<a href="https://spur.hpplus.jp/lifestyle/news/2026-11-13-B8R-fg/" target="_blank" rel="noopener">SPUR 2026年アドベント特集</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p5" hidden>
+<p class="d-brand">TWG Tea<span class="d-en">TWG Tea</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">レッドクリスマスティー</h3>
+<p class="d-price">4,968円</p>
+<p class="item-desc">定番のクリスマスティー。ノンカフェインのルイボスブレンド、フルーツの華やかな香り＋たっぷりのスパイス。ミニキャビア缶50g／コットンティーバッグ37.5g（2.5g×15袋）、どちらも4,968円。※楽天公式ストアではティーバッグ版が5,400円表示の例もあり要確認。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインブティック（twgteajapan.com）＋全国のサロン＆ブティック、楽天市場公式ストア。日本で約260種販売。</p>
+<p class="note"><b>注意：</b>2026年限定は11月5日販売開始。アドベントカレンダーは、東急系公式案内では「オンライン限定」、SPUR（2026-11-13）は「11月19日より全国サロン＆ブティックで販売」と、販売経路の案内に食い違いがあるため購入前に公式で確認を。また同ブランドは<b>2026年12月1日から約5〜22％の価格改定</b>を予告している。</p>
+<p class="src">出典：<a href="https://www.tokyugf-twg-tea.com/single-post/christmascollection2026" target="_blank" rel="noopener">東急系TWG公式案内（Christmas Collection 2026）</a>／<a href="https://spur.hpplus.jp/lifestyle/news/2026-11-13-B8R-fg/" target="_blank" rel="noopener">SPUR</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p6" hidden>
+<p class="d-brand">TWG Tea<span class="d-en">TWG Tea</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ジョイ オブ クリスマスティー</h3>
+<p class="d-price">2,916円</p>
+<p class="item-desc">ミニティーティン20g。チョコレートのような香り、オレンジ、ほのかなスパイスの紅茶。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインブティック（twgteajapan.com）＋全国のサロン＆ブティック、楽天市場公式ストア。日本で約260種販売。</p>
+<p class="note"><b>注意：</b>2026年限定は11月5日販売開始。アドベントカレンダーは、東急系公式案内では「オンライン限定」、SPUR（2026-11-13）は「11月19日より全国サロン＆ブティックで販売」と、販売経路の案内に食い違いがあるため購入前に公式で確認を。また同ブランドは<b>2026年12月1日から約5〜22％の価格改定</b>を予告している。</p>
+<p class="src">出典：<a href="https://www.tokyugf-twg-tea.com/single-post/christmascollection2026" target="_blank" rel="noopener">東急系TWG公式案内（Christmas Collection 2026）</a>／<a href="https://spur.hpplus.jp/lifestyle/news/2026-11-13-B8R-fg/" target="_blank" rel="noopener">SPUR</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p7" hidden>
+<p class="d-brand">TWG Tea<span class="d-en">TWG Tea</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">トゥエルフスナイト アドベントカレンダー</h3>
+<p class="d-price">21,600円</p>
+<p class="item-desc">ミニティーティン12個入り。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインブティック（twgteajapan.com）＋全国のサロン＆ブティック、楽天市場公式ストア。日本で約260種販売。</p>
+<p class="note"><b>注意：</b>2026年限定は11月5日販売開始。アドベントカレンダーは、東急系公式案内では「オンライン限定」、SPUR（2026-11-13）は「11月19日より全国サロン＆ブティックで販売」と、販売経路の案内に食い違いがあるため購入前に公式で確認を。また同ブランドは<b>2026年12月1日から約5〜22％の価格改定</b>を予告している。</p>
+<p class="src">出典：<a href="https://www.tokyugf-twg-tea.com/single-post/christmascollection2026" target="_blank" rel="noopener">東急系TWG公式案内（Christmas Collection 2026）</a>／<a href="https://spur.hpplus.jp/lifestyle/news/2026-11-13-B8R-fg/" target="_blank" rel="noopener">SPUR</a></p>
+</div>
+<div class="detail-store" id="detail-p8" hidden>
+<p class="d-brand">TEAPOND<span class="d-en">ティーポンド（日本のブランド）</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">クリスマスストーリー</h3>
+<p class="d-price">486円〜2,484円</p>
+<p class="item-desc">セイロンティーベース。キャラメルの甘い香り＋オレンジ（ざく切り）、ピンクペッパー、シナモン、クローブ、カルダモン。ティーバッグ2個486円〜レッド缶入り茶葉50g 2,484円（デザイン袋入り茶葉50g 1,728円、ティーバッグ10個 1,620円）。公式ページでは品切れ表示のバリエーションあり。</p>
+<p class="route"><b>購入経路：</b>公式オンラインショップ＋実店舗（清澄白河、外苑前／青山ほか）。公式クリスマスページに10商品掲載を確認（2026-11-17）。</p>
+<p class="src">出典：<a href="https://teapond.jp/collections/christmas" target="_blank" rel="noopener">TEAPOND公式クリスマスページ（2026-11-17に実ページ確認）</a>／<a href="https://teapond.jp/collections/newgift" target="_blank" rel="noopener">公式ギフトページ</a></p>
+</div>
+<div class="detail-store" id="detail-p9" hidden>
+<p class="d-brand">TEAPOND<span class="d-en">ティーポンド（日本のブランド）</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">クリスマス＆ニューイヤーズ ホリデーティーカレンダー2026-2027</h3>
+<p class="d-price">3,132円</p>
+<p class="item-desc">ティーバッグ12種×各1個（12月23日〜1月3日の日付入り）。2026年11月1日発売。</p>
+<p class="route"><b>購入経路：</b>公式オンラインショップ＋実店舗（清澄白河、外苑前／青山ほか）。公式クリスマスページに10商品掲載を確認（2026-11-17）。</p>
+<p class="src">出典：<a href="https://teapond.jp/collections/christmas" target="_blank" rel="noopener">TEAPOND公式クリスマスページ（2026-11-17に実ページ確認）</a>／<a href="https://teapond.jp/collections/newgift" target="_blank" rel="noopener">公式ギフトページ</a></p>
+</div>
+<div class="detail-store" id="detail-p10" hidden>
+<p class="d-brand">TEAPOND<span class="d-en">ティーポンド（日本のブランド）</span></p>
+<span class="badge none">売り切れ</span>
+<h3 class="d-title">ティーバッグセレクション クリスマスコレクション</h3>
+<p class="d-price">1,944円／4,644円</p>
+<p class="item-desc">8種入り 1,944円／箱入り24個 4,644円。8種入りは公式クリスマスページで<span class="soldout">品切れ</span>（2026年12月16日確認）。ほか、ホーリーナイト ミニ缶3缶セット等。</p>
+<p class="route"><b>購入経路：</b>公式オンラインショップ＋実店舗（清澄白河、外苑前／青山ほか）。公式クリスマスページに10商品掲載を確認（2026-11-17）。</p>
+<p class="src">出典：<a href="https://teapond.jp/collections/christmas" target="_blank" rel="noopener">TEAPOND公式クリスマスページ（2026-11-17に実ページ確認）</a>／<a href="https://teapond.jp/collections/newgift" target="_blank" rel="noopener">公式ギフトページ</a></p>
+</div>
+<div class="detail-store" id="detail-p11" hidden>
+<p class="d-brand">クスミティー<span class="d-en">Kusmi Tea</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ブルームーン</h3>
+<p class="d-price">5,400円</p>
+<p class="item-desc">ルイボスブレンド 150g缶。カモミールのリンゴ様の甘い香り、カカオ、トンカ豆。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋直営／百貨店店舗。2026年のコレクションは「Le Cabinet de Voyance 〜占い師の小部屋〜」、11月6日発売。</p>
+<p class="src">出典：<a href="https://www.kusmitea.jp/pages/holiday-collection-2026" target="_blank" rel="noopener">クスミティー公式 HOLIDAY COLLECTION 2026（2026-11-17に実ページ確認）</a>／<a href="https://www.fashion-press.net/news/152297" target="_blank" rel="noopener">fashion-press</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p12" hidden>
+<p class="d-brand">クスミティー<span class="d-en">Kusmi Tea</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ル・デセール</h3>
+<p class="d-price">4,968円／3,240円</p>
+<p class="item-desc">グリーンティー。ブッシュ・ド・ノエル着想で、リンゴ・バニラ・アーモンド。90g缶 4,968円／ティーバッグ20個 3,240円。※公式特集ページの購入リンク表記では「100g缶」と出る箇所があり、容量は要確認。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋直営／百貨店店舗。2026年のコレクションは「Le Cabinet de Voyance 〜占い師の小部屋〜」、11月6日発売。</p>
+<p class="src">出典：<a href="https://www.kusmitea.jp/pages/holiday-collection-2026" target="_blank" rel="noopener">クスミティー公式 HOLIDAY COLLECTION 2026（2026-11-17に実ページ確認）</a>／<a href="https://www.fashion-press.net/news/152297" target="_blank" rel="noopener">fashion-press</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p13" hidden>
+<p class="d-brand">クスミティー<span class="d-en">Kusmi Tea</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ツァレブナ</h3>
+<p class="d-price">4,968円／3,240円</p>
+<p class="item-desc">ブラックティー。シナモン、カルダモン、オレンジピール。100g缶 4,968円／ティーバッグ20個 3,240円。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋直営／百貨店店舗。2026年のコレクションは「Le Cabinet de Voyance 〜占い師の小部屋〜」、11月6日発売。</p>
+<p class="src">出典：<a href="https://www.kusmitea.jp/pages/holiday-collection-2026" target="_blank" rel="noopener">クスミティー公式 HOLIDAY COLLECTION 2026（2026-11-17に実ページ確認）</a>／<a href="https://www.fashion-press.net/news/152297" target="_blank" rel="noopener">fashion-press</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p14" hidden>
+<p class="d-brand">クスミティー<span class="d-en">Kusmi Tea</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">グロッグ</h3>
+<p class="d-price">3,240円</p>
+<p class="item-desc">ホットワイン着想のノンカフェインティー。ハイビスカス、カシス、ぶどう、シナモン、カルダモン、リコリス。ティーバッグ20個。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋直営／百貨店店舗。2026年のコレクションは「Le Cabinet de Voyance 〜占い師の小部屋〜」、11月6日発売。</p>
+<p class="src">出典：<a href="https://www.kusmitea.jp/pages/holiday-collection-2026" target="_blank" rel="noopener">クスミティー公式 HOLIDAY COLLECTION 2026（2026-11-17に実ページ確認）</a>／<a href="https://www.fashion-press.net/news/152297" target="_blank" rel="noopener">fashion-press</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p15" hidden>
+<p class="d-brand">クスミティー<span class="d-en">Kusmi Tea</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">アドベントカレンダー2026</h3>
+<p class="d-price">12,960円</p>
+<p class="item-desc">ティーバッグ20種×1、限定ミニ缶2種、ミニティーゼリー／ジャム、星形インヒューザー入り。10月21〜31日に会員先行予約があった。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋直営／百貨店店舗。2026年のコレクションは「Le Cabinet de Voyance 〜占い師の小部屋〜」、11月6日発売。</p>
+<p class="src">出典：<a href="https://www.kusmitea.jp/pages/holiday-collection-2026" target="_blank" rel="noopener">クスミティー公式 HOLIDAY COLLECTION 2026（2026-11-17に実ページ確認）</a>／<a href="https://www.fashion-press.net/news/152297" target="_blank" rel="noopener">fashion-press</a></p>
+</div>
+<div class="detail-store" id="detail-p16" hidden>
+<p class="d-brand">クスミティー<span class="d-en">Kusmi Tea</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ホリデー ミニコフレ</h3>
+<p class="d-price">2,160円</p>
+<p class="item-desc">上記3種×各3個。公式ページでは11月19日発売。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋直営／百貨店店舗。2026年のコレクションは「Le Cabinet de Voyance 〜占い師の小部屋〜」、11月6日発売。</p>
+<p class="src">出典：<a href="https://www.kusmitea.jp/pages/holiday-collection-2026" target="_blank" rel="noopener">クスミティー公式 HOLIDAY COLLECTION 2026（2026-11-17に実ページ確認）</a>／<a href="https://www.fashion-press.net/news/152297" target="_blank" rel="noopener">fashion-press</a></p>
+</div>
+<div class="detail-store" id="detail-p17" hidden>
+<p class="d-brand">ダマンフレール<span class="d-en">Dammann Frères</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">クリスマスティー（クリスマスティールージュ）</h3>
+<p class="d-price">5,184円／4,320円</p>
+<p class="item-desc">セイロン＋中国紅茶にオレンジとキャラメル、パイナップルとオレンジのドライフルーツ。100g缶 5,184円／ティーバッグ25個 4,320円。</p>
+<p class="route"><b>購入経路：</b>日本公式サイト dammann.jp 系／ダマンリュミエール（高島屋大阪店等、百貨店）。ホテルのアフタヌーンティーでの提供も多い。2026年限定は11月11日スタート。</p>
+<p class="note">クリスマスティーコレクションの全ラインナップ（緑茶／ルイボス版等）の日本価格は<b>未確認</b>。</p>
+<p class="src">出典：<a href="https://www.facebook.com/dammannfreresjapon/posts/pfbid02KDbjVb2X22ggyYaU5Nrv8X6EDZ45E7wmb6UATgXVYngqVS9mEJPV5h62yHbXNqk9l" target="_blank" rel="noopener">ダマンフレール日本公式Facebook</a>／<a href="https://news.livedoor.com/article/detail/32769246/" target="_blank" rel="noopener">クリスマスティールージュの説明（livedoorニュース）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p18" hidden>
+<p class="d-brand">ダマンフレール<span class="d-en">Dammann Frères</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">ノエル ア パリ（NOËL À PARIS）</h3>
+<p class="d-price">5,184円</p>
+<p class="item-desc">チェリー、アーモンド、ジンジャー、スパイスの、ウッディでスパイシーな紅茶。100g缶。</p>
+<p class="route"><b>購入経路：</b>日本公式サイト dammann.jp 系／ダマンリュミエール（高島屋大阪店等、百貨店）。ホテルのアフタヌーンティーでの提供も多い。2026年限定は11月11日スタート。</p>
+<p class="note">クリスマスティーコレクションの全ラインナップ（緑茶／ルイボス版等）の日本価格は<b>未確認</b>。</p>
+<p class="src">出典：<a href="https://www.facebook.com/dammannfreresjapon/posts/pfbid02KDbjVb2X22ggyYaU5Nrv8X6EDZ45E7wmb6UATgXVYngqVS9mEJPV5h62yHbXNqk9l" target="_blank" rel="noopener">ダマンフレール日本公式Facebook</a>／<a href="https://news.livedoor.com/article/detail/32769246/" target="_blank" rel="noopener">クリスマスティールージュの説明（livedoorニュース）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p19" hidden>
+<p class="d-brand">ダマンフレール<span class="d-en">Dammann Frères</span></p>
+<span class="badge none">売り切れ</span>
+<h3 class="d-title">アドベントカレンダー2026</h3>
+<p class="d-price">9,720円</p>
+<p class="item-desc">数量限定、オリジナル紙袋付き。日本公式ストアでは再び<span class="soldout">売り切れ</span>（SOLD OUT、2026年12月13日確認）。</p>
+<p class="route"><b>購入経路：</b>日本公式サイト dammann.jp 系／ダマンリュミエール（高島屋大阪店等、百貨店）。ホテルのアフタヌーンティーでの提供も多い。2026年限定は11月11日スタート。</p>
+<p class="note">2026年12月13日確認。日本公式ストアで再び売り切れ（SOLD OUT）。</p>
+<p class="note">クリスマスティーコレクションの全ラインナップ（緑茶／ルイボス版等）の日本価格は<b>未確認</b>。</p>
+<p class="src">出典：<a href="https://dammannfreres.stores.jp/items/6af30a0e7b0721aa6f28c32d" target="_blank" rel="noopener">ダマンフレール日本公式ストア「アドベントカレンダー2026」</a>／<a href="https://www.facebook.com/dammannfreresjapon/posts/pfbid02KDbjVb2X22ggyYaU5Nrv8X6EDZ45E7wmb6UATgXVYngqVS9mEJPV5h62yHbXNqk9l" target="_blank" rel="noopener">ダマンフレール日本公式Facebook</a>／<a href="https://news.livedoor.com/article/detail/32769246/" target="_blank" rel="noopener">クリスマスティールージュの説明（livedoorニュース）</a></p>
+</div>
+<div class="detail-store" id="detail-p20" hidden>
+<p class="d-brand">ロンネフェルト<span class="d-en">Ronnefeldt</span></p>
+<span class="badge ok">2026年冬季限定あり</span>
+<h3 class="d-title">グリューワインティー</h3>
+<p class="d-price">2,500円〜2,900円</p>
+<p class="item-desc">ドイツのホットワインをイメージしたフルーツハーブティー（ノンカフェイン・ノンアルコール）。ハイビスカス、エルダーベリー、リンゴ、スグリ、オレンジ、プラム、パイナップル、シナモン、クローブ、スターアニス、カルダモン等17種。100g、名古屋サロン税込2,500円〜楽天・松江2,900円（調査時点で<span class="soldout">売り切れ表示</span>）。</p>
+<p class="route"><b>購入経路：</b>認定サロン／専門店の通販（ロンネフェルト・ティ・サロン名古屋、紅茶専門店ロンネフェルト松江＝楽天市場ほか）、ホテルでの提供多数。日本総代理店系の冬季限定案内あり。</p>
+<p class="note">補足：ウィンタードリーム（ルイボス＋シナモン、ティーベロップ25袋 2,600円前後）も冬向き。ANAインターコンチネンタルホテル東京の2026年クリスマスアフタヌーンティー（〜12月26日）では、上記3種の限定ティーがフリーフローで提供される。</p>
+<p class="src">出典：<a href="https://item.rakuten.co.jp/auc-ronnefeldt/c/0000000273/" target="_blank" rel="noopener">楽天市場 ロンネフェルト松江</a>／<a href="https://ronnenagoya.com/shop/product_categories/Tea_Leaves_100g?bc=home&page=1" target="_blank" rel="noopener">ロンネフェルト・ティ・サロン名古屋</a>／<a href="https://precious.jp/articles/-/63869" target="_blank" rel="noopener">Precious（ANAインターコンチネンタル）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p21" hidden>
+<p class="d-brand">ロンネフェルト<span class="d-en">Ronnefeldt</span></p>
+<span class="badge ok">2026年冬季限定あり</span>
+<h3 class="d-title">レッドベイクドアップル</h3>
+<p class="d-price">同価格帯</p>
+<p class="item-desc">ドイツのクリスマス定番デザート「焼きリンゴ」の再現。シナモン、ナッツ、レーズンの甘酸っぱさ。100g、価格はグリューワインティーと同価格帯（2025年初登場）。</p>
+<p class="route"><b>購入経路：</b>認定サロン／専門店の通販（ロンネフェルト・ティ・サロン名古屋、紅茶専門店ロンネフェルト松江＝楽天市場ほか）、ホテルでの提供多数。日本総代理店系の冬季限定案内あり。</p>
+<p class="note">補足：ウィンタードリーム（ルイボス＋シナモン、ティーベロップ25袋 2,600円前後）も冬向き。ANAインターコンチネンタルホテル東京の2026年クリスマスアフタヌーンティー（〜12月26日）では、上記3種の限定ティーがフリーフローで提供される。</p>
+<p class="src">出典：<a href="https://item.rakuten.co.jp/auc-ronnefeldt/c/0000000273/" target="_blank" rel="noopener">楽天市場 ロンネフェルト松江</a>／<a href="https://ronnenagoya.com/shop/product_categories/Tea_Leaves_100g?bc=home&page=1" target="_blank" rel="noopener">ロンネフェルト・ティ・サロン名古屋</a>／<a href="https://precious.jp/articles/-/63869" target="_blank" rel="noopener">Precious（ANAインターコンチネンタル）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p22" hidden>
+<p class="d-brand">ロンネフェルト<span class="d-en">Ronnefeldt</span></p>
+<span class="badge ok">2026年冬季限定あり</span>
+<h3 class="d-title">ウィンターハーモニー</h3>
+<p class="d-price">価格未確認</p>
+<p class="item-desc">リーフカップ（ティーバッグ）15枚入り等。</p>
+<p class="route"><b>購入経路：</b>認定サロン／専門店の通販（ロンネフェルト・ティ・サロン名古屋、紅茶専門店ロンネフェルト松江＝楽天市場ほか）、ホテルでの提供多数。日本総代理店系の冬季限定案内あり。</p>
+<p class="note">補足：ウィンタードリーム（ルイボス＋シナモン、ティーベロップ25袋 2,600円前後）も冬向き。ANAインターコンチネンタルホテル東京の2026年クリスマスアフタヌーンティー（〜12月26日）では、上記3種の限定ティーがフリーフローで提供される。</p>
+<p class="src">出典：<a href="https://item.rakuten.co.jp/auc-ronnefeldt/c/0000000273/" target="_blank" rel="noopener">楽天市場 ロンネフェルト松江</a>／<a href="https://ronnenagoya.com/shop/product_categories/Tea_Leaves_100g?bc=home&page=1" target="_blank" rel="noopener">ロンネフェルト・ティ・サロン名古屋</a>／<a href="https://precious.jp/articles/-/63869" target="_blank" rel="noopener">Precious（ANAインターコンチネンタル）</a></p>
+</div>
+<div class="detail-store" id="detail-p23" hidden>
+<p class="d-brand">ハーニー＆サンズ<span class="d-en">Harney &amp; Sons</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ホリデー</h3>
+<p class="d-price">4,536円</p>
+<p class="item-desc">紅茶＋シナモン、クローブ、オレンジピール（バニラ、アーモンドの余韻）。30サシェ／75g。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインストア harney.jp＋実店舗（表参道、二子玉川、湘南T-SITE、名古屋・京都の高島屋店）。並行して iHerb／楽天の iHerb 公式等でも米国品が買える（例：Holiday 30サシェ 5,840円の楽天 iHerb 出品）。</p>
+<p class="note">「ホリデーコレクション2026」は2026年11月1日発売、<b>なくなり次第終了</b>。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000009.000187794&g=prt" target="_blank" rel="noopener">時事ドットコム（ホリデーコレクション2026発表）</a>／<a href="https://www.harney.jp/search?options[prefix]=last&q=キャラメル" target="_blank" rel="noopener">harney.jp 公式ストア</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p24" hidden>
+<p class="d-brand">ハーニー＆サンズ<span class="d-en">Harney &amp; Sons</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">セレブレーション</h3>
+<p class="d-price">4,536円</p>
+<p class="item-desc">人気No.1。アプリコット、ヘーゼルナッツ、シナモンのフルーツ＆ナッツ、矢車菊。30サシェ／75g。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインストア harney.jp＋実店舗（表参道、二子玉川、湘南T-SITE、名古屋・京都の高島屋店）。並行して iHerb／楽天の iHerb 公式等でも米国品が買える（例：Holiday 30サシェ 5,840円の楽天 iHerb 出品）。</p>
+<p class="note">「ホリデーコレクション2026」は2026年11月1日発売、<b>なくなり次第終了</b>。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000009.000187794&g=prt" target="_blank" rel="noopener">時事ドットコム（ホリデーコレクション2026発表）</a>／<a href="https://www.harney.jp/search?options[prefix]=last&q=キャラメル" target="_blank" rel="noopener">harney.jp 公式ストア</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p25" hidden>
+<p class="d-brand">ハーニー＆サンズ<span class="d-en">Harney &amp; Sons</span></p>
+<span class="badge ok">販売中</span>
+<h3 class="d-title">ホワイト・クリスマス</h3>
+<p class="d-price">4,536円</p>
+<p class="item-desc">白茶＋カルダモン、カモミール、バニラのクリーミーなブレンド。30サシェ／75g。30サシェ入り缶は在庫あり・販売中（2026年12月13日確認）。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインストア harney.jp＋実店舗（表参道、二子玉川、湘南T-SITE、名古屋・京都の高島屋店）。並行して iHerb／楽天の iHerb 公式等でも米国品が買える（例：Holiday 30サシェ 5,840円の楽天 iHerb 出品）。</p>
+<p class="note">「ホリデーコレクション2026」は2026年11月1日発売、<b>なくなり次第終了</b>。</p>
+<p class="src">出典：<a href="https://www.harney.jp/products/white-christmas" target="_blank" rel="noopener">harney.jp「ホワイト・クリスマス」</a>／<a href="https://www.jiji.com/jc/article?k=000000009.000187794&g=prt" target="_blank" rel="noopener">時事ドットコム（ホリデーコレクション2026発表）</a>／<a href="https://www.harney.jp/search?options[prefix]=last&q=キャラメル" target="_blank" rel="noopener">harney.jp 公式ストア</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p26" hidden>
+<p class="d-brand">ハーニー＆サンズ<span class="d-en">Harney &amp; Sons</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ジンジャーブレッド・フェスティバル</h3>
+<p class="d-price">4,536円</p>
+<p class="item-desc">紅茶＋ジンジャー、シナモン、モラセス、バニラ。30サシェ／75g。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインストア harney.jp＋実店舗（表参道、二子玉川、湘南T-SITE、名古屋・京都の高島屋店）。並行して iHerb／楽天の iHerb 公式等でも米国品が買える（例：Holiday 30サシェ 5,840円の楽天 iHerb 出品）。</p>
+<p class="note">「ホリデーコレクション2026」は2026年11月1日発売、<b>なくなり次第終了</b>。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000009.000187794&g=prt" target="_blank" rel="noopener">時事ドットコム（ホリデーコレクション2026発表）</a>／<a href="https://www.harney.jp/search?options[prefix]=last&q=キャラメル" target="_blank" rel="noopener">harney.jp 公式ストア</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p27" hidden>
+<p class="d-brand">ハーニー＆サンズ<span class="d-en">Harney &amp; Sons</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ナットクラッカー</h3>
+<p class="d-price">4,536円／1,512円</p>
+<p class="item-desc">公式ショップに Holiday Collection 2026 として掲載の新作。ヘーゼルナッツ、アーモンド、ダークチョコレート、アプリコット。30サシェ 4,536円／5サシェ缶 1,512円。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインストア harney.jp＋実店舗（表参道、二子玉川、湘南T-SITE、名古屋・京都の高島屋店）。並行して iHerb／楽天の iHerb 公式等でも米国品が買える（例：Holiday 30サシェ 5,840円の楽天 iHerb 出品）。</p>
+<p class="note">「ホリデーコレクション2026」は2026年11月1日発売、<b>なくなり次第終了</b>。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000009.000187794&g=prt" target="_blank" rel="noopener">時事ドットコム（ホリデーコレクション2026発表）</a>／<a href="https://www.harney.jp/search?options[prefix]=last&q=キャラメル" target="_blank" rel="noopener">harney.jp 公式ストア</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p28" hidden>
+<p class="d-brand">フォートナム＆メイソン<span class="d-en">Fortnum &amp; Mason</span></p>
+<span class="badge store">2026年限定あり・店頭中心</span>
+<h3 class="d-title">クリスマススパイスティー（クリスマス ブラックティー）</h3>
+<p class="d-price">7,344円</p>
+<p class="item-desc">200g缶。アッサム／雲南（ウンナン）ベースにカカオニブ、クレメンタイン（柑橘）、クリスマススパイス。伊勢丹新宿店 本館地下1階フードステージで2026年11月1日〜12月25日、なくなり次第終了。</p>
+<p class="route"><b>購入経路：</b>三越伊勢丹の店舗＋三越伊勢丹オンライン（日本公式系）。ただしクリスマス限定品は店頭中心。2025年の公式発表では「日本公式オンラインショップでの取扱いはございません」と明記されており、2026年のオンライン取扱いは未確認。</p>
+<p class="src">出典：<a href="https://mi-journey.jp/foodie/115595/" target="_blank" rel="noopener">mi-journey（三越伊勢丹）</a>／<a href="https://www.mapion.co.jp/news/release/000000008.000102090-all/" target="_blank" rel="noopener">2025年の公式発表（参考・マピオン）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p29" hidden>
+<p class="d-brand">フォートナム＆メイソン<span class="d-en">Fortnum &amp; Mason</span></p>
+<span class="badge store">2026年限定あり・店頭中心</span>
+<h3 class="d-title">クリスマス ハーブティー（アップル＆シナモン）</h3>
+<p class="d-price">5,400円</p>
+<p class="item-desc">プラムとりんご、クローブ、シナモン、ローズヒップのハーブティー。ティーバッグ20個缶。当初は2026年の取扱い未確認としていたが、note記事「2026クリスマス限定紅茶まとめ」に2026年限定として掲載されている。</p>
+<p class="route"><b>購入経路：</b>三越伊勢丹の店舗＋三越伊勢丹オンライン（日本公式系）。ただしクリスマス限定品は店頭中心。2025年の公式発表では「日本公式オンラインショップでの取扱いはございません」と明記されており、2026年のオンライン取扱いは未確認。</p>
+<p class="src">出典：<a href="https://mi-journey.jp/foodie/115595/" target="_blank" rel="noopener">mi-journey（三越伊勢丹）</a>／<a href="https://www.mapion.co.jp/news/release/000000008.000102090-all/" target="_blank" rel="noopener">2025年の公式発表（参考・マピオン）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p30" hidden>
+<p class="d-brand">ニナス<span class="d-en">Nina&#x27;s Marie Brizard / Nina&#x27;s Paris</span></p>
+<span class="badge partial">定番は買える・2026年限定は未確認</span>
+<h3 class="d-title">マリー・アントワネットティー（定番）</h3>
+<p class="d-price">3,240円前後</p>
+<p class="item-desc">リーフ100g。リンゴ＆バラが看板フレーバー。</p>
+<p class="route"><b>購入経路：</b>日本公式の紅茶専用ECは確認できず、楽天市場（ココロショップ等）、ル・ノーブル、大丸松坂屋オンライン、実店舗「ル サロン ド ニナス」（横浜クイーンズスクエア、日比谷ほか）で購入可。</p>
+<p class="note"><b>2026年のクリスマス限定ティーの日本発売情報は見つからなかった。</b>参考（2025年）：「GRAND AMOUR Noël」と読める赤缶が写った2025年12月のInstagram投稿があり、例年ノエル缶が出る可能性はあるが、フレーバー・価格は未確認。12月に再確認する価値あり。</p>
+<p class="src">出典：<a href="https://item.rakuten.co.jp/kokoro-shouten/c/0000000450/" target="_blank" rel="noopener">楽天市場 ココロショップ</a>／<a href="https://www.le-noble.com:443/d/s/sm.php?ph=2&bgt=5000&tlc=E23&bo=&st=1&et=&ng=&og=&ra=&zo=0&so=&ps=0&ma=0&set=0&nst=&o_all=1&uw_or=2&mki=&tlc=83&l=1" target="_blank" rel="noopener">ル・ノーブル</a></p>
+</div>
+<div class="detail-store" id="detail-p31" hidden>
+<p class="d-brand">ニナス<span class="d-en">Nina&#x27;s Marie Brizard / Nina&#x27;s Paris</span></p>
+<span class="badge partial">定番は買える・2026年限定は未確認</span>
+<h3 class="d-title">Royal box for tea（定番）</h3>
+<p class="d-price">1,728円前後</p>
+<p class="item-desc">ティーバッグ缶10個。</p>
+<p class="route"><b>購入経路：</b>日本公式の紅茶専用ECは確認できず、楽天市場（ココロショップ等）、ル・ノーブル、大丸松坂屋オンライン、実店舗「ル サロン ド ニナス」（横浜クイーンズスクエア、日比谷ほか）で購入可。</p>
+<p class="note"><b>2026年のクリスマス限定ティーの日本発売情報は見つからなかった。</b>参考（2025年）：「GRAND AMOUR Noël」と読める赤缶が写った2025年12月のInstagram投稿があり、例年ノエル缶が出る可能性はあるが、フレーバー・価格は未確認。12月に再確認する価値あり。</p>
+<p class="src">出典：<a href="https://item.rakuten.co.jp/kokoro-shouten/c/0000000450/" target="_blank" rel="noopener">楽天市場 ココロショップ</a>／<a href="https://www.le-noble.com:443/d/s/sm.php?ph=2&bgt=5000&tlc=E23&bo=&st=1&et=&ng=&og=&ra=&zo=0&so=&ps=0&ma=0&set=0&nst=&o_all=1&uw_or=2&mki=&tlc=83&l=1" target="_blank" rel="noopener">ル・ノーブル</a></p>
+</div>
+<div class="detail-store" id="detail-p32" hidden>
+<p class="d-brand">ニナス<span class="d-en">Nina&#x27;s Marie Brizard / Nina&#x27;s Paris</span></p>
+<span class="badge partial">定番は買える・2026年限定は未確認</span>
+<h3 class="d-title">ロイヤル マロン ティー</h3>
+<p class="d-price">2,916円前後</p>
+<p class="item-desc">秋冬のフレーバー。リーフ100g。ただしクリスマス限定とは明記されていない。</p>
+<p class="route"><b>購入経路：</b>日本公式の紅茶専用ECは確認できず、楽天市場（ココロショップ等）、ル・ノーブル、大丸松坂屋オンライン、実店舗「ル サロン ド ニナス」（横浜クイーンズスクエア、日比谷ほか）で購入可。</p>
+<p class="note"><b>2026年のクリスマス限定ティーの日本発売情報は見つからなかった。</b>参考（2025年）：「GRAND AMOUR Noël」と読める赤缶が写った2025年12月のInstagram投稿があり、例年ノエル缶が出る可能性はあるが、フレーバー・価格は未確認。12月に再確認する価値あり。</p>
+<p class="src">出典：<a href="https://item.rakuten.co.jp/kokoro-shouten/c/0000000450/" target="_blank" rel="noopener">楽天市場 ココロショップ</a>／<a href="https://www.le-noble.com:443/d/s/sm.php?ph=2&bgt=5000&tlc=E23&bo=&st=1&et=&ng=&og=&ra=&zo=0&so=&ps=0&ma=0&set=0&nst=&o_all=1&uw_or=2&mki=&tlc=83&l=1" target="_blank" rel="noopener">ル・ノーブル</a></p>
+</div>
+<div class="detail-store" id="detail-p33" hidden>
+<p class="d-brand">ラデュレ<span class="d-en">Ladurée</span></p>
+<span class="badge partial">定番は買える・2026年限定ティーは未確認</span>
+<h3 class="d-title">2026年クリスマス限定の茶葉商品</h3>
+<p class="d-price">確認できず</p>
+<p class="item-desc">2026年クリスマスコレクションの公式リリース（2026-10-19）は、アドベントカレンダー、マカロン、ビュッシュ・ド・ノエル、ガレット・デ・ロワと、日比谷店のクリスマス アフタヌーンティー（11月27日〜12月18日／ホーリークリスマスは12月19〜25日、2名14,300円〜）が中心で、クリスマス限定の茶葉商品は掲載されていない。紅茶はアフタヌーンティーのドリンクとして楽しむ形が確実。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ（laduree.jp）＋全店（日比谷、ルクア大阪ほか）で紅茶缶は買える。定番「テ・メランジュ・ラデュレ」は中国紅茶ベースにオレンジ、キャラメル、バニラ、ベルガモット、シナモン、カシス、バラ等。</p>
+<p class="src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000020.000147415.html" target="_blank" rel="noopener">PR TIMES（クリスマスコレクション2026）</a>／<a href="https://www.laduree.jp/view/page/afternoontea" target="_blank" rel="noopener">ラデュレ公式 アフタヌーンティー</a></p>
+</div>
+<div class="detail-store" id="detail-p34" hidden>
+<p class="d-brand">ウエッジウッド<span class="d-en">Wedgwood</span></p>
+<span class="badge partial">定番は買える・2026年限定ティーは未確認</span>
+<h3 class="d-title">ワイルド ストロベリー ティーバッグ（定番）</h3>
+<p class="d-price">2,160円／3,240円</p>
+<p class="item-desc">高島屋オンラインで32袋 2,160円／48袋 3,240円。Amazon.co.jpではアソート20P 約1,080円〜。</p>
+<p class="route"><b>購入経路：</b>輸入元フィスカースジャパン。高島屋オンライン、楽天市場、Amazon.co.jp。フレーバーはファインストロベリー、ピクニック、ウィークエンドモーニング、アールグレイ等。本国公式には Signature Tea のリーフ缶（ダージリン等100g、£20／$24）がある。</p>
+<p class="src">出典：<a href="https://www.takashimaya.co.jp/shopping/product.html?p_cd=0002499538&sub_cd=001" target="_blank" rel="noopener">高島屋オンライン</a>／<a href="https://www.wedgwood.com/en-gb/products/signature-tea-maharaja-darjeeling-caddy" target="_blank" rel="noopener">Wedgwood英国公式 Signature Tea</a>／<a href="https://www.amazon.co.jp/dp/B07G9PQZV1" target="_blank" rel="noopener">Amazon.co.jp</a></p>
+</div>
+<div class="detail-store" id="detail-p35" hidden>
+<p class="d-brand">ウエッジウッド<span class="d-en">Wedgwood</span></p>
+<span class="badge partial">定番は買える・2026年限定ティーは未確認</span>
+<h3 class="d-title">2026年クリスマス限定ブレンド</h3>
+<p class="d-price">確認できず</p>
+<p class="item-desc">日本・英国公式ともクリスマス限定ブレンドの茶葉は見つからず、クリスマス商戦は茶器・テーブルウェア中心。クリスマス柄の茶器で定番ティーを飲むのが現実的な楽しみ方。</p>
+<p class="route"><b>購入経路：</b>輸入元フィスカースジャパン。高島屋オンライン、楽天市場、Amazon.co.jp。フレーバーはファインストロベリー、ピクニック、ウィークエンドモーニング、アールグレイ等。本国公式には Signature Tea のリーフ缶（ダージリン等100g、£20／$24）がある。</p>
+<p class="src">出典：<a href="https://www.takashimaya.co.jp/shopping/product.html?p_cd=0002499538&sub_cd=001" target="_blank" rel="noopener">高島屋オンライン</a>／<a href="https://www.wedgwood.com/en-gb/products/signature-tea-maharaja-darjeeling-caddy" target="_blank" rel="noopener">Wedgwood英国公式 Signature Tea</a>／<a href="https://www.amazon.co.jp/dp/B07G9PQZV1" target="_blank" rel="noopener">Amazon.co.jp</a></p>
+</div>
+<div class="detail-store" id="detail-p36" hidden>
+<p class="d-brand">エディアール<span class="d-en">Hédiard</span></p>
+<span class="badge partial">三越伊勢丹経由のみ・2026年限定は未確認</span>
+<h3 class="d-title">ティーバッグ詰合せ（定番）</h3>
+<p class="d-price">3,240円／5,400円</p>
+<p class="item-desc">32袋 3,240円／56袋 5,400円。エディアールブレンド、ダージリン、ブレックファスト、アップルの4種。</p>
+<p class="route"><b>購入経路：</b>三越伊勢丹オンライン／MOO:D MARK のみ。日本に単独公式EC・直営店は確認できなかった。</p>
+<p class="src">出典：<a href="https://www.mistore.jp/shopping/feature/shops_f1/gaikoku_01_sp.html" target="_blank" rel="noopener">三越伊勢丹「外国展のクリスマス」</a>／<a href="https://isetan.mistore.jp/moodmark/product/MM-4935902036061.html?cgid=J011430" target="_blank" rel="noopener">MOO:D MARK 商品ページ</a>／<a href="https://steepster.com/teas/hediard/43083-christmas-tea-the-de-noel.amp" target="_blank" rel="noopener">Steepster（旧・Thé de Noël、参考）</a></p>
+</div>
+<div class="detail-store" id="detail-p37" hidden>
+<p class="d-brand">エディアール<span class="d-en">Hédiard</span></p>
+<span class="badge partial">三越伊勢丹経由のみ・2026年限定は未確認</span>
+<h3 class="d-title">2026年クリスマス限定<span class="unconfirmed-tag">未確認</span></h3>
+<p class="d-price">3,780円（セール3,024円）</p>
+<p class="item-desc">三越伊勢丹「外国展のクリスマス」2026ページ（2026-11-04）には HEDIARD のまとめ買い対象品（3,780円／セール3,024円）が並ぶが、それがクリスマス限定ティーセットかは商品名からは未確認。参考（過去・海外）：本国には Thé de Noël（紅茶にシナモン、ナツメグ、クローブ、柑橘、チョコレート、栗の砂糖漬け）や Thé de Noël Sencha 125g €24（旧記事）があるが、2026年版の日本販売は確認できなかった。</p>
+<p class="route"><b>購入経路：</b>三越伊勢丹オンライン／MOO:D MARK のみ。日本に単独公式EC・直営店は確認できなかった。</p>
+<p class="src">出典：<a href="https://www.mistore.jp/shopping/feature/shops_f1/gaikoku_01_sp.html" target="_blank" rel="noopener">三越伊勢丹「外国展のクリスマス」</a>／<a href="https://isetan.mistore.jp/moodmark/product/MM-4935902036061.html?cgid=J011430" target="_blank" rel="noopener">MOO:D MARK 商品ページ</a>／<a href="https://steepster.com/teas/hediard/43083-christmas-tea-the-de-noel.amp" target="_blank" rel="noopener">Steepster（旧・Thé de Noël、参考）</a></p>
+</div>
+<div class="detail-store" id="detail-p38" hidden>
+<p class="d-brand">ル・パレ・デ・テ<span class="d-en">Le Palais des Thés</span></p>
+<span class="badge none">日本公式なし・個人輸入頼み</span>
+<h3 class="d-title">テ・セレスト（Thé Céleste）</h3>
+<p class="d-price">€13.50</p>
+<p class="item-desc">2026年限定のオーガニック緑茶ブレンド。緑茶、バニラ、栗（＋デーツ、ココナッツ、カカオハスク、シナモン、イチジク、バラ）。仏公式 €13.50（容量は未確認）、米国系 Bloomingdale's では $20.25。</p>
+<p class="route"><b>購入経路：</b>日本公式ショップは無し。楽天市場の FRANCE COSME WORLD 等が「フランスから直送・個人輸入」扱いで販売（到着まで約3週間）。本国フランス／米国公式オンラインはあるが、日本への直接配送可否は未確認。</p>
+<p class="src">出典：<a href="https://www.palaisdesthes.com/en/advent-calendar.html" target="_blank" rel="noopener">Palais des Thés 公式（アドベント）</a>／<a href="https://www.bloomingdales.com/shop/product/palais-des-thes-the-celeste-holiday-blend-loose-leaf-tea?ID=6250964&cm_mmc=Social-_-Instagram-_-Organic-_-6250964" target="_blank" rel="noopener">Bloomingdale's（テ・セレスト）</a>／<a href="https://search.rakuten.co.jp/search/mall/le+palais+des+thes/" target="_blank" rel="noopener">楽天市場検索</a></p>
+</div>
+<div class="detail-store" id="detail-p39" hidden>
+<p class="d-brand">ル・パレ・デ・テ<span class="d-en">Le Palais des Thés</span></p>
+<span class="badge none">日本公式なし・個人輸入頼み</span>
+<h3 class="d-title">N°25 シリーズ</h3>
+<p class="d-price">各 €12.50</p>
+<p class="item-desc">オーガニック紅茶／緑茶／ルイボス／インフュージョン。柑橘とスパイス、バラ、アーモンド。</p>
+<p class="route"><b>購入経路：</b>日本公式ショップは無し。楽天市場の FRANCE COSME WORLD 等が「フランスから直送・個人輸入」扱いで販売（到着まで約3週間）。本国フランス／米国公式オンラインはあるが、日本への直接配送可否は未確認。</p>
+<p class="src">出典：<a href="https://www.palaisdesthes.com/en/advent-calendar.html" target="_blank" rel="noopener">Palais des Thés 公式（アドベント）</a>／<a href="https://www.bloomingdales.com/shop/product/palais-des-thes-the-celeste-holiday-blend-loose-leaf-tea?ID=6250964&cm_mmc=Social-_-Instagram-_-Organic-_-6250964" target="_blank" rel="noopener">Bloomingdale's（テ・セレスト）</a>／<a href="https://search.rakuten.co.jp/search/mall/le+palais+des+thes/" target="_blank" rel="noopener">楽天市場検索</a></p>
+</div>
+<div class="detail-store" id="detail-p40" hidden>
+<p class="d-brand">ル・パレ・デ・テ<span class="d-en">Le Palais des Thés</span></p>
+<span class="badge none">日本公式なし・個人輸入頼み</span>
+<h3 class="d-title">アドベントカレンダー2026</h3>
+<p class="d-price">€29／$39.90</p>
+<p class="item-desc">24種コットンティーバッグ（セレスト入り）。仏公式 €29／米国公式 $39.90。日本での参考価格：2025年版は楽天の個人輸入店で12,000円だった。2026年版の同店取扱いは未確認。</p>
+<p class="route"><b>購入経路：</b>日本公式ショップは無し。楽天市場の FRANCE COSME WORLD 等が「フランスから直送・個人輸入」扱いで販売（到着まで約3週間）。本国フランス／米国公式オンラインはあるが、日本への直接配送可否は未確認。</p>
+<p class="src">出典：<a href="https://www.palaisdesthes.com/en/advent-calendar.html" target="_blank" rel="noopener">Palais des Thés 公式（アドベント）</a>／<a href="https://www.bloomingdales.com/shop/product/palais-des-thes-the-celeste-holiday-blend-loose-leaf-tea?ID=6250964&cm_mmc=Social-_-Instagram-_-Organic-_-6250964" target="_blank" rel="noopener">Bloomingdale's（テ・セレスト）</a>／<a href="https://search.rakuten.co.jp/search/mall/le+palais+des+thes/" target="_blank" rel="noopener">楽天市場検索</a></p>
+</div>
+<div class="detail-store" id="detail-p41" hidden>
+<p class="d-brand">ベッジュマン＆バートン<span class="d-en">Betjeman &amp; Barton</span></p>
+<span class="badge none">実店舗のみ確認・2026年版は未確認</span>
+<h3 class="d-title">Christmas Tea（海外2026年限定缶「Cœur d'Amour」）</h3>
+<p class="d-price">34 CHF</p>
+<p class="item-desc">メゾンの歴史的ブレンド。マラスキーノチェリー、キャラメル、パイナップル、スイートオレンジ。スイス公式店の2026年限定缶、125g 34 CHF。日本での2026年版取扱いは未確認。</p>
+<p class="route"><b>購入経路：</b>GINZA SIX B2F 店（東京・銀座）が現行店舗として確認できる。日本公式オンラインショップは確認できなかった（過去には丸の内店・オンラインの案内もあったため、最新は店舗へ要確認）。</p>
+<p class="note">参考（2013年・日本）：当時はクリスマス限定「クリスマス マドモワゼル」70g 1,995円が丸の内店とオンラインで販売された記録がある。</p>
+<p class="src">出典：<a href="https://www.barton.ch/boutique/thes-et-infusions/thes-en-boite/the-noir-christmas-tea-en-boite-125g-coeur-damour-serie-limitee-2026/" target="_blank" rel="noopener">Betjeman &amp; Barton スイス公式店</a>／<a href="https://betjemanandbarton.com/blogs/nos-actualites/the-de-noel-en-boite-en-sachet-ou-vrac" target="_blank" rel="noopener">仏公式ブログ</a>／<a href="https://woman.excite.co.jp/article/lifestyle/rid_Fashion_headline_4359/" target="_blank" rel="noopener">2013年の日本販売記録（excite）</a></p>
+</div>
+<div class="detail-store" id="detail-p42" hidden>
+<p class="d-brand">ベッジュマン＆バートン<span class="d-en">Betjeman &amp; Barton</span></p>
+<span class="badge none">実店舗のみ確認・2026年版は未確認</span>
+<h3 class="d-title">Il était une fois Noël（黒／緑）</h3>
+<p class="d-price">海外価格</p>
+<p class="item-desc">リンゴ、シナモン、バニラ、苦いアーモンド、ジンジャー。</p>
+<p class="route"><b>購入経路：</b>GINZA SIX B2F 店（東京・銀座）が現行店舗として確認できる。日本公式オンラインショップは確認できなかった（過去には丸の内店・オンラインの案内もあったため、最新は店舗へ要確認）。</p>
+<p class="note">参考（2013年・日本）：当時はクリスマス限定「クリスマス マドモワゼル」70g 1,995円が丸の内店とオンラインで販売された記録がある。</p>
+<p class="src">出典：<a href="https://www.barton.ch/boutique/thes-et-infusions/thes-en-boite/the-noir-christmas-tea-en-boite-125g-coeur-damour-serie-limitee-2026/" target="_blank" rel="noopener">Betjeman &amp; Barton スイス公式店</a>／<a href="https://betjemanandbarton.com/blogs/nos-actualites/the-de-noel-en-boite-en-sachet-ou-vrac" target="_blank" rel="noopener">仏公式ブログ</a>／<a href="https://woman.excite.co.jp/article/lifestyle/rid_Fashion_headline_4359/" target="_blank" rel="noopener">2013年の日本販売記録（excite）</a></p>
+</div>
+<div class="detail-store" id="detail-p43" hidden>
+<p class="d-brand">ベッジュマン＆バートン<span class="d-en">Betjeman &amp; Barton</span></p>
+<span class="badge none">実店舗のみ確認・2026年版は未確認</span>
+<h3 class="d-title">Rooibos de Noël</h3>
+<p class="d-price">海外価格</p>
+<p class="item-desc">ルイボスにオレンジ、キャラメル、カルダモン、ジンジャー、シナモン、ピンクペッパー、スターアニス、クローブ。</p>
+<p class="route"><b>購入経路：</b>GINZA SIX B2F 店（東京・銀座）が現行店舗として確認できる。日本公式オンラインショップは確認できなかった（過去には丸の内店・オンラインの案内もあったため、最新は店舗へ要確認）。</p>
+<p class="note">参考（2013年・日本）：当時はクリスマス限定「クリスマス マドモワゼル」70g 1,995円が丸の内店とオンラインで販売された記録がある。</p>
+<p class="src">出典：<a href="https://www.barton.ch/boutique/thes-et-infusions/thes-en-boite/the-noir-christmas-tea-en-boite-125g-coeur-damour-serie-limitee-2026/" target="_blank" rel="noopener">Betjeman &amp; Barton スイス公式店</a>／<a href="https://betjemanandbarton.com/blogs/nos-actualites/the-de-noel-en-boite-en-sachet-ou-vrac" target="_blank" rel="noopener">仏公式ブログ</a>／<a href="https://woman.excite.co.jp/article/lifestyle/rid_Fashion_headline_4359/" target="_blank" rel="noopener">2013年の日本販売記録（excite）</a></p>
+</div>
+<div class="detail-store" id="detail-p44" hidden>
+<p class="d-brand">ベッジュマン＆バートン<span class="d-en">Betjeman &amp; Barton</span></p>
+<span class="badge none">実店舗のみ確認・2026年版は未確認</span>
+<h3 class="d-title">コフレ L'Enchanté</h3>
+<p class="d-price">€45.50</p>
+<p class="item-desc">20g×5種（仏公式）。</p>
+<p class="route"><b>購入経路：</b>GINZA SIX B2F 店（東京・銀座）が現行店舗として確認できる。日本公式オンラインショップは確認できなかった（過去には丸の内店・オンラインの案内もあったため、最新は店舗へ要確認）。</p>
+<p class="note">参考（2013年・日本）：当時はクリスマス限定「クリスマス マドモワゼル」70g 1,995円が丸の内店とオンラインで販売された記録がある。</p>
+<p class="src">出典：<a href="https://www.barton.ch/boutique/thes-et-infusions/thes-en-boite/the-noir-christmas-tea-en-boite-125g-coeur-damour-serie-limitee-2026/" target="_blank" rel="noopener">Betjeman &amp; Barton スイス公式店</a>／<a href="https://betjemanandbarton.com/blogs/nos-actualites/the-de-noel-en-boite-en-sachet-ou-vrac" target="_blank" rel="noopener">仏公式ブログ</a>／<a href="https://woman.excite.co.jp/article/lifestyle/rid_Fashion_headline_4359/" target="_blank" rel="noopener">2013年の日本販売記録（excite）</a></p>
+</div>
+<div class="detail-store" id="detail-p45" hidden>
+<p class="d-brand">サンダルフォー<span class="d-en">サン・ダルフォー / St. Dalfour</span></p>
+<span class="badge none">紅茶は日本正規なし（ジャムのブランド）</span>
+<h3 class="d-title">紅茶について</h3>
+<p class="d-price">日本正規購入不可</p>
+<p class="item-desc">米国向けには St. Dalfour Organic Tea（セイロン、アールグレイ、緑茶等のティーバッグ25個、米国で約$4〜5）の販売実績があるが、日本への正規輸入・販売は確認できず、クリスマスティーは海外でも確認できなかった。紅茶のお供としては、同ブランドのアップル＆シナモン スプレッドが季節感のある代替になる。</p>
+<p class="route"><b>特定結果：</b>紅茶ブランドとしては日本で特定できず。日本で「サンダルフォー／サン・ダルフォー」といえばフランス産フルーツスプレッド（ジャム）のブランドで、輸入者は伊藤忠商事。楽天市場、Amazon.co.jp、iHerb公式ストア、スーパー等で 170g／284g（ストロベリー、ブルーベリー、アップル＆シナモン等）が広く買える。</p>
+<p class="src">出典：<a href="https://search.rakuten.co.jp/search/mall/%E3%82%B5%E3%83%B3%E3%83%80%E3%83%AB%E3%83%95%E3%82%A9%E3%83%BC+%E3%82%B8%E3%83%A3%E3%83%A0/567681/" target="_blank" rel="noopener">楽天市場（サンダルフォー ジャム）</a>／<a href="https://phenomstores.com/st-dalfour-organic-original-green-tea-25-tea-bags/" target="_blank" rel="noopener">米国向け有機ティーの販売例</a></p>
+</div>
+<div class="detail-store" id="detail-p46" hidden>
+<p class="d-brand">TWG Tea<span class="d-en">TWG Tea</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ティーテディ テイスター</h3>
+<p class="d-price">16,200円</p>
+<p class="item-desc">50g×8種のミニチュア缶のギフトセット。2026年11月19日発売。</p>
+<p class="route"><b>購入経路：</b>全国のサロン＆ブティック（日本公式オンラインブティック twgteajapan.com でも取扱い）。</p>
+<p class="note">2026年12月3日確認：公式オンラインストアの検索では見つからず、オンラインでの価格・在庫は確認できませんでした。サロン＆ブティックでの取扱いは未確認です。</p>
+<p class="src">出典：<a href="https://spur.hpplus.jp/lifestyle/news/2026-11-13-B8R-fg/page3/" target="_blank" rel="noopener">SPUR 2026年アドベント特集（ティーテディ テイスター紹介ページ）</a></p>
+</div>
+<div class="detail-store" id="detail-p47" hidden>
+<p class="d-brand">ハーニー＆サンズ<span class="d-en">Harney &amp; Sons</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">アドベント・カレンダー2026</h3>
+<p class="d-price">9,720円</p>
+<p class="item-desc">ティーバッグ24個入り（12種×各2個）。2026年11月1日発売、数量限定。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインストア harney.jp＋実店舗（表参道、二子玉川、湘南T-SITE、名古屋・京都の高島屋店）。</p>
+<p class="note">2026年11月1日発売、<b>数量限定</b>。</p>
+<p class="src">出典：<a href="https://adv.tokyo-np.co.jp/prtimes/article215039/" target="_blank" rel="noopener">ハーニー＆サンズ公式プレスリリース（東京新聞／PR TIMES配信）</a></p>
+</div>
+<div class="detail-store" id="detail-p48" hidden>
+<p class="d-brand">ハーニー＆サンズ<span class="d-en">Harney &amp; Sons</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">クッキー＆クリーム</h3>
+<p class="d-price">4,536円</p>
+<p class="item-desc">30サシェ／66g。ブラックティーにカカオピースとショートブレッドの香り、バニラ。2026年11月1日発売、数量限定。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインストア harney.jp＋実店舗（表参道、二子玉川、湘南T-SITE、名古屋・京都の高島屋店）。</p>
+<p class="note">2026年11月1日発売、<b>数量限定</b>。</p>
+<p class="src">出典：<a href="https://adv.tokyo-np.co.jp/prtimes/article215039/" target="_blank" rel="noopener">ハーニー＆サンズ公式プレスリリース（東京新聞／PR TIMES配信）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p49" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">クリスマスティー 2026 ～ブッシュ ド ノエル～</h3>
+<p class="d-price">1,500円</p>
+<p class="item-desc">ティーバッグ10個・特別パッケージ入り。2026年限定。和のブッシュ ド ノエルをイメージし、コクのある紅茶に芳醇なカカオと和柑橘の香り、隠し味に山椒。</p>
+<p class="route"><b>購入経路：</b>全国のルピシア店舗＋通信販売（公式オンラインストア）。2026年10月22日発売、数量限定。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000028.000127727&g=prt" target="_blank" rel="noopener">ルピシア公式プレスリリース（時事ドットコム）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p50" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">キャロル</h3>
+<p class="d-price">1,200円／1,000円</p>
+<p class="item-desc">ストロベリーとバニラの香りにローズの花びら。50gデザイン缶入 1,200円／ティーバッグ10個デザインBOX入 1,000円。</p>
+<p class="route"><b>購入経路：</b>全国のルピシア店舗＋通信販売（公式オンラインストア）。2026年10月22日発売、数量限定。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000028.000127727&g=prt" target="_blank" rel="noopener">ルピシア公式プレスリリース（時事ドットコム）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p51" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ジングルベル</h3>
+<p class="d-price">1,200円／1,000円</p>
+<p class="item-desc">葡萄の風味が生きる、フルーティーなスパークリングワインが香る紅茶。50gデザイン缶入 1,200円／ティーバッグ10個デザインBOX入 1,000円。</p>
+<p class="route"><b>購入経路：</b>全国のルピシア店舗＋通信販売（公式オンラインストア）。2026年10月22日発売、数量限定。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000028.000127727&g=prt" target="_blank" rel="noopener">ルピシア公式プレスリリース（時事ドットコム）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p52" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ホワイトクリスマス</h3>
+<p class="d-price">1,250円／1,100円</p>
+<p class="item-desc">ホワイトチョコレートとナッツの焼き菓子をイメージした紅茶。50gデザイン缶入 1,250円／ティーバッグ10個デザインBOX入 1,100円。</p>
+<p class="route"><b>購入経路：</b>全国のルピシア店舗＋通信販売（公式オンラインストア）。2026年10月22日発売、数量限定。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000028.000127727&g=prt" target="_blank" rel="noopener">ルピシア公式プレスリリース（時事ドットコム）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p53" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">デカフェ・キャロル</h3>
+<p class="d-price">1,100円</p>
+<p class="item-desc">「キャロル」のデカフェ版。ティーバッグ10個デザインBOX入。</p>
+<p class="route"><b>購入経路：</b>全国のルピシア店舗＋通信販売（公式オンラインストア）。2026年10月22日発売、数量限定。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000028.000127727&g=prt" target="_blank" rel="noopener">ルピシア公式プレスリリース（時事ドットコム）</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p54" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ティーバッグセット 5種</h3>
+<p class="d-price">850円</p>
+<p class="item-desc">「クリスマスティー 2026 ～ブッシュ ド ノエル～」を含む、クリスマスにおすすめの紅茶5種の詰め合わせ。</p>
+<p class="route"><b>購入経路：</b>全国のルピシア店舗＋通信販売（公式オンラインストア）。2026年10月22日発売、数量限定。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000028.000127727&g=prt" target="_blank" rel="noopener">ルピシア公式プレスリリース（時事ドットコム）</a></p>
+</div>
+<div class="detail-store" id="detail-p55" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">カランドリエ・ドゥ・ラヴァン 2026</h3>
+<p class="d-price">12,000円</p>
+<p class="item-desc">アドベントカレンダー。12月1日からクリスマス・イブまでの24日間分で、限定品を含むお茶・お菓子・雑貨の詰め合わせ。</p>
+<p class="route"><b>購入経路：</b>全国のルピシア店舗＋通信販売（公式オンラインストア）。2026年10月22日発売、数量限定。</p>
+<p class="src">出典：<a href="https://www.jiji.com/jc/article?k=000000028.000127727&g=prt" target="_blank" rel="noopener">ルピシア公式プレスリリース（時事ドットコム）</a></p>
+</div>
+<div class="detail-store" id="detail-p56" hidden>
+<p class="d-brand">カルディ<span class="d-en">KALDI COFFEE FARM</span></p>
+<span class="badge ok">2026年限定・カルディで買える</span>
+<h3 class="d-title">トワイニング アドベントティー カレンダー</h3>
+<p class="d-price">2,138円</p>
+<p class="item-desc">トワイニングの、24種類のTEAの詰め合わせ。このシーズンだけの限定ブレンド「ウィンターホリデー」入り。数量限定。カルディ公式オンラインストア限定でカートにて10％OFF（2026年12月25日10:00まで、2026年12月19日確認）。表示価格は通常価格。</p>
+<p class="route"><b>購入経路：</b>カルディコーヒーファーム店舗＋公式オンラインストア。</p>
+<p class="src">出典：<a href="https://kaldi.co.jp/ec/pro/disp/1/4901305123998" target="_blank" rel="noopener">カルディコーヒーファーム 公式オンラインストア「トワイニング アドベントティー カレンダー」</a></p>
+</div>
+<div class="detail-store" id="detail-p57" hidden>
+<p class="d-brand">カルディ<span class="d-en">KALDI COFFEE FARM</span></p>
+<span class="badge ok">2026年限定・カルディで買える</span>
+<h3 class="d-title">ジャンナッツ クリスマスブレンド2026</h3>
+<p class="d-price">1,782円</p>
+<p class="item-desc">ジャンナッツのクリスマスブレンド、50g。セイロン茶葉にシナモン、ジンジャー、ブラックペッパーをブレンドし、キャラメルの香り。ジンジャーブレッドを思わせる味わい。数量限定。カルディ公式オンラインストア限定でカートにて10％OFF（2026年12月25日10:00まで、2026年12月19日確認）。表示価格は通常価格。</p>
+<p class="route"><b>購入経路：</b>カルディコーヒーファーム店舗＋公式オンラインストア。</p>
+<p class="src">出典：<a href="https://kaldi.co.jp/ec/pro/disp/1/4580781733572" target="_blank" rel="noopener">カルディコーヒーファーム 公式オンラインストア「ジャンナッツ クリスマスブレンド2026 50g」</a>／<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p58" hidden>
+<p class="d-brand">マリアージュフレール<span class="d-en">Mariage Frères</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ノエル オーヴァー ザ レインボー</h3>
+<p class="d-price">5,940円</p>
+<p class="item-desc">ブラックティーに華やかなスパイスがきいたクリスマス限定ブレンド。80g・特別装丁缶入り。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋実店舗（銀座・新宿・青山ほか、百貨店内店舗）。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p60" hidden>
+<p class="d-brand">マリアージュフレール<span class="d-en">Mariage Frères</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">クリスマス ソング</h3>
+<p class="d-price">4,968円</p>
+<p class="item-desc">アーモンド、甘美なスパイス、ベルガモットのフレーバードティー。茶葉80g・特別装丁缶入り。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋実店舗（銀座・新宿・青山ほか、百貨店内店舗）。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p61" hidden>
+<p class="d-brand">マリアージュフレール<span class="d-en">Mariage Frères</span></p>
+<span class="badge ok">2026年限定あり・公式で買える</span>
+<h3 class="d-title">ノエル ラプソディー</h3>
+<p class="d-price">6,696円</p>
+<p class="item-desc">ホワイトティーにブリオッシュ ド ノエルの香りとフルーツのコンフィチュール。ティーバッグ30個入り。</p>
+<p class="route"><b>購入経路：</b>日本公式オンラインショップ＋実店舗（銀座・新宿・青山ほか、百貨店内店舗）。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p62" hidden>
+<p class="d-brand">ダマンフレール<span class="d-en">Dammann Frères</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">ルイボスノエル</h3>
+<p class="d-price">5,184円</p>
+<p class="item-desc">ルイボスにジンジャーブレッド、オレンジ、ブラックチェリー、ピンクペッパー。100g缶。</p>
+<p class="route"><b>購入経路：</b>日本公式サイト dammann.jp 系／ダマンリュミエール（高島屋大阪店等、百貨店）。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p63" hidden>
+<p class="d-brand">ダマンフレール<span class="d-en">Dammann Frères</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">クリスマスティー ティザーヌ</h3>
+<p class="d-price">4,320円</p>
+<p class="item-desc">レモンバーム、シナモン、ジンジャーのハーブティー（ティザーヌ）。ティーバッグ25個入り。</p>
+<p class="route"><b>購入経路：</b>日本公式サイト dammann.jp 系／ダマンリュミエール（高島屋大阪店等、百貨店）。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p59" hidden>
+<p class="d-brand">フォートナム＆メイソン<span class="d-en">Fortnum &amp; Mason</span></p>
+<span class="badge store">2026年限定あり・店頭中心</span>
+<h3 class="d-title">クリスマス スパイスグリーンティー</h3>
+<p class="d-price">5,940円</p>
+<p class="item-desc">グリーンティーにスターアニス、リコリスルート、ココナッツ、ピンクペッパー。ティーバッグ20個缶。</p>
+<p class="route"><b>購入経路：</b>三越伊勢丹の店舗＋三越伊勢丹オンライン（日本公式系）。ただしクリスマス限定品は店頭中心。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p71" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年 季節限定</span>
+<h3 class="d-title">ジョワイユ・ノエル</h3>
+<p class="d-price">790円〜1,130円</p>
+<p class="item-desc">焼き栗をイメージした季節限定の紅茶。ティーバッグ5個箱 790円／50g袋 800円／50g缶 1,130円。</p>
+<p class="route"><b>購入経路：</b>全国のルピシア店舗＋通信販売（公式オンラインストア）。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p72" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年 季節限定</span>
+<h3 class="d-title">オレンジポマンダー</h3>
+<p class="d-price">790円〜1,080円</p>
+<p class="item-desc">ダージリンにクローブとオレンジの季節限定ブレンド。ティーバッグ5個箱 790円／40g袋 800円／40g缶 1,080円。</p>
+<p class="route"><b>購入経路：</b>全国のルピシア店舗＋通信販売（公式オンラインストア）。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p73" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年 季節限定</span>
+<h3 class="d-title">クリスマスリース</h3>
+<p class="d-price">750円〜1,080円</p>
+<p class="item-desc">アップル、クランベリー、シナモン、カルダモンの季節限定ブレンド。ティーバッグ5個箱 790円／50g袋 750円／50g缶 1,080円。</p>
+<p class="route"><b>購入経路：</b>全国のルピシア店舗＋通信販売（公式オンラインストア）。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p64" hidden>
+<p class="d-brand">Uf-fu<span class="d-en">Uf-fu</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">Noël 2026 Winter</h3>
+<p class="d-price">2,160円〜3,564円</p>
+<p class="item-desc">アッサムにオレンジピール、フランボワーズ、シナモン。ティーバッグ15個袋 2,160円／同缶入り 2,808円〜3,024円／茶葉50g袋 2,700円／同缶入り 3,348円〜3,564円。</p>
+<p class="route"><b>購入経路：</b>note記事「2026クリスマス限定紅茶まとめ」で紹介された商品。販売店・購入方法の詳細は出典リンク先で確認を。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p65" hidden>
+<p class="d-brand">リーフルダージリンハウス<span class="d-en">Leafull Darjeeling House</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">クリスマスホーリー</h3>
+<p class="d-price">1,728円／2,052円</p>
+<p class="item-desc">アッサムCTCにピンクペッパー、スペアミント。50g袋 1,728円／小缶50g 2,052円。</p>
+<p class="route"><b>購入経路：</b>note記事「2026クリスマス限定紅茶まとめ」で紹介された商品。販売店・購入方法の詳細は出典リンク先で確認を。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p66" hidden>
+<p class="d-brand">カレルチャペック<span class="d-en">Karel Čapek</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">クリスマスアールグレイ</h3>
+<p class="d-price">1,404円／810円</p>
+<p class="item-desc">ルフナ紅茶にアールグレイとアップルの香り。ティーバッグ20個箱 1,404円／5個個包装 810円。</p>
+<p class="route"><b>購入経路：</b>note記事「2026クリスマス限定紅茶まとめ」で紹介された商品。販売店・購入方法の詳細は出典リンク先で確認を。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p67" hidden>
+<p class="d-brand">カレルチャペック<span class="d-en">Karel Čapek</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">ホリーミルクティー</h3>
+<p class="d-price">1,404円／810円</p>
+<p class="item-desc">ディンブラにクレームブリュレの香り。ミルクティー向け。ティーバッグ20個箱 1,404円／5個個包装 810円。</p>
+<p class="route"><b>購入経路：</b>note記事「2026クリスマス限定紅茶まとめ」で紹介された商品。販売店・購入方法の詳細は出典リンク先で確認を。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p68" hidden>
+<p class="d-brand">NAVARASA<span class="d-en">NAVARASA</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">クリスマスオレンジ</h3>
+<p class="d-price">1,188円</p>
+<p class="item-desc">アッサムにオレンジピール、シナモン、アニス。ティーバッグ6個・ガラスボトル入り。</p>
+<p class="route"><b>購入経路：</b>note記事「2026クリスマス限定紅茶まとめ」で紹介された商品。販売店・購入方法の詳細は出典リンク先で確認を。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p69" hidden>
+<p class="d-brand">NAVARASA<span class="d-en">NAVARASA</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">クリスマスアップル</h3>
+<p class="d-price">1,188円</p>
+<p class="item-desc">りんごの蜜の甘い香りに洋酒ほんのり。ティーバッグ6個・ガラスボトル入り。</p>
+<p class="route"><b>購入経路：</b>note記事「2026クリスマス限定紅茶まとめ」で紹介された商品。販売店・購入方法の詳細は出典リンク先で確認を。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p70" hidden>
+<p class="d-brand">NAVARASA<span class="d-en">NAVARASA</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">クリスマスシャンパーニュ</h3>
+<p class="d-price">1,296円</p>
+<p class="item-desc">シャンパーニュ、マスカット、ベルガモットの香り。ティーバッグ6個箱入り。</p>
+<p class="route"><b>購入経路：</b>note記事「2026クリスマス限定紅茶まとめ」で紹介された商品。販売店・購入方法の詳細は出典リンク先で確認を。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p74" hidden>
+<p class="d-brand">amsu tea<span class="d-en">amsu tea</span></p>
+<span class="badge ok">2026年限定あり</span>
+<h3 class="d-title">クリスマスブレンド2026</h3>
+<p class="d-price">1,188円／1,728円</p>
+<p class="item-desc">アールグレイにパイナップル、ザクロ、ココナッツ。リーフ100g 1,728円／ティーバッグ20個 1,728円／ティーバッグ10個キャディ缶 1,188円。</p>
+<p class="route"><b>購入経路：</b>note記事「2026クリスマス限定紅茶まとめ」で紹介された商品。販売店・購入方法の詳細は出典リンク先で確認を。</p>
+<p class="note">価格は2026年11月時点の調査価格（note記事掲載）。</p>
+<p class="src">出典：<a href="https://note.com/pekotchen/n/n4fe2dc42d2ea" target="_blank" rel="noopener">note「2026クリスマス限定紅茶まとめ」</a></p>
+</div>
+<div class="detail-store" id="detail-p75" hidden>
+<p class="d-brand">ティーメーカーズ・オブ・ロンドン<span class="d-en">The Tea Makers of London</span></p>
+<span class="badge ok">冬季限定</span>
+<h3 class="d-title">クリスマス・ティー・ブレンド</h3>
+<p class="d-price">ティーバッグ20袋入り 3,499円／リーフティー125g 3,799円</p>
+<p class="item-desc">シナモンやクローブなどのスパイスをブレンド。原料は紅茶、リンゴ、シナモン、コリアンダー、香料、カルダモン、オレンジスライス、ピンクペッパー、クローブ。2026年11月24日販売開始。冬季限定（なくなり次第終了）。</p>
+<p class="note">楽天市場では12月24日までクリスマスラッピング受付（商品代金＋200円）。</p>
+<p class="src">出典：<a href="https://www.atpress.ne.jp/news/654847" target="_blank" rel="noopener">ティーメーカーズ・オブ・ロンドン「クリスマス・ティー・ブレンド」発売（@Press）</a></p>
+</div>
+<div class="detail-store" id="detail-w0" hidden>
+<p class="d-brand">グリューワイン</p>
+<div class="wine-full"><div class="wine-top"><span class="wine-name">ラプンツェル グリューワイン（赤／白）250ml</span><span class="wine-where">カルディコーヒーファーム</span></div>
+            <p>ドイツ産。白はリンゴとシナモンの香り、Alc.10%。飲み切りサイズ。2026年は耐熱グラス付き「グリューワインセット（白）」<span class="price">1,580円</span>が2026年10月31日から数量限定で店舗＋オンライン販売（第2弾の赤セットは例年12月上旬）。単品ボトルの2026年価格は未確認。</p>
+            <p class="src">出典：<a href="https://puchipurabu.com/kaldi-hotwine/" target="_blank" rel="noopener">puchipurabu（カルディのグリューワイン）</a>／<a href="https://www.baby-babys.com/entry/kaldi-20261031-er21/" target="_blank" rel="noopener">baby-babys（2026年セット情報）</a></p></div>
+</div>
+<div class="detail-store" id="detail-w1" hidden>
+<p class="d-brand">グリューワイン</p>
+<div class="wine-full"><div class="wine-top"><span class="wine-name">シュテルンターラー グリューワイン 1,000ml</span><span class="wine-where">酒販店・ワインショップ</span></div>
+            <p>ドイツ／ニュルンベルク。赤ワインにレモン、オレンジ、スパイス、ハーブ、砂糖を漬け込んだ本場クリスマスマーケット系。輸入元ヘレンベルガー・ホーフの2026年案内では参考上代 <span class="price">1,800円</span>（楽天市場では1,630円＋送料の例、Alc.約10%）。温めずそのままでも可と輸入元は案内。なおノンアルコール版「グリュープンシュ」は2026年は生産されず日本未入荷。</p>
+            <p class="src">出典：<a href="https://www.herrenberger-hof.co.jp/blog/2026/11/04/1410" target="_blank" rel="noopener">ヘレンベルガー・ホーフ（輸入元・2026年案内）</a>／<a href="https://item.rakuten.co.jp/donguriano/060101-2/?variantId=060101-2" target="_blank" rel="noopener">楽天市場</a></p></div>
+</div>
+<div class="detail-store" id="detail-w2" hidden>
+<p class="d-brand">グリューワイン</p>
+<div class="wine-full"><div class="wine-top"><span class="wine-name">モーゼルランド グリューワイン（赤／白）750ml</span><span class="wine-where">Amazon.co.jp・酒販店</span></div>
+            <p>ドイツ・モーゼル、月桂冠扱い。シナモン、クローブ等の香りと砂糖を加えたほんのり甘いホットワイン、Alc.12%。Amazon.co.jp で <span class="price">1,939円前後</span>。酒販店・通販で入手しやすい定番。</p>
+            <p class="src">出典：<a href="https://www.amazon.co.jp/dp/B09JKNXDVP" target="_blank" rel="noopener">Amazon.co.jp</a></p></div>
+</div>
+<div class="detail-store" id="detail-w3" hidden>
+<p class="d-brand">グリューワイン</p>
+<div class="wine-full"><div class="wine-top"><span class="wine-name">グートロイトハウス グリューワイン 1,000ml</span><span class="wine-where">ヨドバシ.com</span></div>
+            <p>ドイツ産。ヨドバシ.com で <span class="price">1,410円</span>（調査時点、在庫残少表示）。大容量で割安。</p>
+            <p class="src">出典：<a href="https://www.yodobashi.com/community/product/100000001004401753/image.html" target="_blank" rel="noopener">ヨドバシ.com</a></p></div>
+</div>
+<div class="detail-store" id="detail-w4" hidden>
+<p class="d-brand">グリューワイン</p>
+<div class="wine-full"><div class="wine-top"><span class="wine-name">カトレンブルガー チェリー グリューワイン 750ml</span><span class="wine-where">ヨドバシ.com</span></div>
+            <p>ドイツ産のバリエーション。チェリー果汁ワイン＋シナモン等、温めると酸味と果実味が立つタイプ。ヨドバシ.com で <span class="price">1,300円</span>（希望小売1,370円）。</p>
+            <p class="src">出典：<a href="https://www.yodobashi.com/product/100000001004195895/" target="_blank" rel="noopener">ヨドバシ.com</a></p></div>
+</div>
+
+<div class="detail-store" id="detail-s0" hidden>
+<p class="d-brand">無印良品<span class="d-en">MUJI</span></p>
+<span class="badge ok">2026年 季節限定</span>
+<h3 class="d-title">クリスマスの伝統菓子 シュトーレン</h3>
+<p class="d-price">1,200円</p>
+<p class="item-desc">ドイツのクリスマスの伝統菓子シュトーレン。公式サイトでは「店舗取扱のみ・季節限定」で掲載され、調査時点（2026年11月下旬）ではネットストア側は<span class="soldout">在庫なし</span>表示。店頭での確認が確実。</p>
+<p class="route"><b>購入経路：</b>無印良品の実店舗（店舗取扱のみ）。</p>
+<p class="src">出典：<a href="https://www.muji.com/jp/ja/store/search/cmdty/クリスマス お菓子" target="_blank" rel="noopener">無印良品 公式サイト「クリスマス お菓子」検索結果</a>／<a href="https://www.muji.com/jp/ja/shop/045589/articles/muji-staff/1636902" target="_blank" rel="noopener">無印良品 グランフロント大阪 公式記事「クリスマスのお菓子特集」</a></p>
+</div>
+<div class="detail-store" id="detail-s1" hidden>
+<p class="d-brand">カルディ<span class="d-en">KALDI COFFEE FARM</span></p>
+<span class="badge none">オンライン完売</span>
+<h3 class="d-title">キューブシュトレン（8個入り）</h3>
+<p class="d-price">537円</p>
+<p class="item-desc">ほんのりスパイスが香るしっとり生地に、マジパンやドライフルーツを練り込んだ、ひとくちサイズのシュトーレン8個入り。2026年12月19日確認時点でカルディ公式オンラインストアは完売。店舗在庫は未確認。</p>
+<p class="route"><b>購入経路：</b>カルディコーヒーファーム店舗＋公式オンラインストア。</p>
+<p class="src">出典：<a href="https://www.kaldi.co.jp/ec/pro/disp/1/4515996104053" target="_blank" rel="noopener">カルディコーヒーファーム 公式オンラインストア「キューブシュトレン 8p【クリスマス】」</a></p>
+</div>
+<div class="detail-store" id="detail-s2" hidden>
+<p class="d-brand">成城石井<span class="d-en">SEIJO ISHII</span></p>
+<span class="badge ok">2026年 新商品・11月27日発売</span>
+<h3 class="d-title">成城石井自家製 スパイス香るイチジクとプルーンのシュトーレン～バニラマジパン入り～</h3>
+<p class="d-price">3,338円</p>
+<p class="item-desc">1本。2026年の新作。4種のスパイスと、赤ワインに漬け込んだドライフルーツの香りが「ホットワイン」を思わせる味わい。バニラが香る自家製マジパン入りで、牛乳とバターで仕込む「オールバター生地」。日を追うごとに生地に馴染み、味わいの変化が楽しめる。</p>
+<p class="route"><b>購入経路：</b>2026年11月27日発売。成城石井全231店舗のうち190店舗＋公式オンラインショップ「成城石井.com」。</p>
+<p class="src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000166.000027211.html" target="_blank" rel="noopener">株式会社成城石井 プレスリリース（PR TIMES）</a></p>
+</div>
+<div class="detail-store" id="detail-s3" hidden>
+<p class="d-brand">無印良品<span class="d-en">MUJI</span></p>
+<span class="badge ok">2026年 季節限定</span>
+<h3 class="d-title">クリスマス スペキュロス</h3>
+<p class="d-price">290円</p>
+<p class="item-desc">スパイスの効いたベルギー・オランダ系のクリスマスクッキー「スペキュロス」の季節限定品。</p>
+<p class="route"><b>購入経路：</b>無印良品の店舗＋ネットストア。</p>
+<p class="src">出典：<a href="https://www.muji.com/jp/ja/store/search/cmdty/クリスマス お菓子" target="_blank" rel="noopener">無印良品 公式サイト「クリスマス お菓子」検索結果</a>／<a href="https://www.muji.com/jp/ja/shop/045589/articles/muji-staff/1636902" target="_blank" rel="noopener">無印良品 グランフロント大阪 公式記事「クリスマスのお菓子特集」</a></p>
+</div>
+<div class="detail-store" id="detail-s4" hidden>
+<p class="d-brand">カルディ<span class="d-en">KALDI COFFEE FARM</span></p>
+<span class="badge none">オンライン完売</span>
+<h3 class="d-title">ノエル（焙煎珈琲）200g</h3>
+<p class="d-price">1,382円</p>
+<p class="item-desc">クリスマス限定の定番深煎りブレンドコーヒー。ダークチョコレートのようなビターな風味で、温かいミルクを合わせる飲み方も公式に紹介されている。1杯分10gのドリップタイプ「カフェカルディドリップ ノエル 1p」（170円・数量限定）もある。2026年12月19日確認時点でカルディ公式オンラインストアは完売。店舗在庫は未確認。</p>
+<p class="route"><b>購入経路：</b>カルディコーヒーファーム店舗＋公式オンラインストア。</p>
+<p class="src">出典：<a href="https://www.kaldi.co.jp/ec/pro/disp/1/4515996015342" target="_blank" rel="noopener">カルディコーヒーファーム 公式オンラインストア「【焙煎珈琲】ノエル/200g」</a></p>
+</div>
+<div class="detail-store" id="detail-s5" hidden>
+<p class="d-brand">成城石井<span class="d-en">SEIJO ISHII</span></p>
+<span class="badge ok">2026年 定番・10月30日発売</span>
+<h3 class="d-title">成城石井自家製 5種ドライフルーツのプチシュトーレン</h3>
+<p class="d-price">854円</p>
+<p class="item-desc">4個入り。シュトーレンの味わいを手軽に楽しめるプチサイズ。オールバター生地の自家製シリーズ。</p>
+<p class="route"><b>購入経路：</b>2026年10月30日発売。成城石井230店舗（海老名SA上り店を除く）＋公式オンラインショップ「成城石井.com」。</p>
+<p class="src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000166.000027211.html" target="_blank" rel="noopener">株式会社成城石井 プレスリリース（PR TIMES）</a></p>
+</div>
+<div class="detail-store" id="detail-s6" hidden>
+<p class="d-brand">無印良品<span class="d-en">MUJI</span></p>
+<span class="badge ok">2026年 季節限定</span>
+<h3 class="d-title">クリスマスドーナツ レーズン＆アップル</h3>
+<p class="d-price">490円</p>
+<p class="item-desc">レーズン＆アップルの季節限定ドーナツ。公式サイトの食品・ケーキカテゴリに「季節限定」で掲載。</p>
+<p class="route"><b>購入経路：</b>無印良品の店舗＋ネットストア。</p>
+<p class="src">出典：<a href="https://www.muji.com/jp/ja/store/search/cmdty/クリスマス お菓子" target="_blank" rel="noopener">無印良品 公式サイト「クリスマス お菓子」検索結果</a></p>
+</div>
+<div class="detail-store" id="detail-s7" hidden>
+<p class="d-brand">カルディ<span class="d-en">KALDI COFFEE FARM</span></p>
+<span class="badge ok">2026年 クリスマス限定</span>
+<h3 class="d-title">ヤコブセン ヴィンテージクリスマス バタークッキー</h3>
+<p class="d-price">537円</p>
+<p class="item-desc">150g。サンタや雪景色を描いたレトロなデザイン缶に、5種類のバタークッキーが入っている。食べ終えた缶は小物入れにも。</p>
+<p class="route"><b>購入経路：</b>カルディコーヒーファーム店舗＋公式オンラインストア。</p>
+<p class="src">出典：<a href="https://www.kaldi.co.jp/ec/pro/disp/1/5776879022034" target="_blank" rel="noopener">カルディコーヒーファーム 公式オンラインストア「ヤコブセン ヴィンテージクリスマス バタークッキー 150g【クリスマス】」</a></p>
+</div>
+<div class="detail-store" id="detail-s8" hidden>
+<p class="d-brand">成城石井<span class="d-en">SEIJO ISHII</span></p>
+<span class="badge ok">2026年 定番</span>
+<h3 class="d-title">成城石井自家製 自家製マジパン入り5種ドライフルーツのシュトーレン</h3>
+<p class="d-price">ハーフ 1,934円／1本 3,122円</p>
+<p class="item-desc">毎年人気の定番。赤ワインに漬け込んだドライフルーツとスパイスを練り込んだオールバター生地に、自家製マジパン入り。</p>
+<p class="route"><b>購入経路：</b>ハーフは2026年10月30日発売（全店舗＋公式オンラインショップ）、1本は11月6日発売（全231店舗のうち195店舗＋公式オンラインショップ）。</p>
+<p class="src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000166.000027211.html" target="_blank" rel="noopener">株式会社成城石井 プレスリリース（PR TIMES）</a></p>
+</div>
+<div class="detail-store" id="detail-s9" hidden>
+<p class="d-brand">無印良品<span class="d-en">MUJI</span></p>
+<span class="badge ok">2026年 季節限定クリスマスデザイン</span>
+<h3 class="d-title">ブールドネージュ／いちごのブールドネージュ</h3>
+<p class="d-price">各290円</p>
+<p class="item-desc">定番のブールドネージュと「いちごのブールドネージュ」が、季節限定のクリスマスデザインパッケージで登場。各290円。</p>
+<p class="route"><b>購入経路：</b>無印良品の店舗＋ネットストア。</p>
+<p class="src">出典：<a href="https://www.muji.com/jp/ja/store/search/cmdty/クリスマス お菓子" target="_blank" rel="noopener">無印良品 公式サイト「クリスマス お菓子」検索結果</a></p>
+</div>
+<div class="detail-store" id="detail-s10" hidden>
+<p class="d-brand">カルディ<span class="d-en">KALDI COFFEE FARM</span></p>
+<span class="badge none">オンライン完売</span>
+<h3 class="d-title">カーラ チョコカレンダー（ヨゼフ・ラダデザイン）</h3>
+<p class="d-price">598円</p>
+<p class="item-desc">チョコレート入りのアドベントカレンダー。チェコの国民的イラストレーター、ヨゼフ・ラダが描くクリスマスの風景のパッケージで、12月1日〜24日の小窓をめくると、直径約3cmのコイン型ミルクチョコレート（絵柄は全て異なる）が現れる。2026年12月19日確認時点でカルディ公式オンラインストアは完売。店舗在庫は未確認。</p>
+<p class="route"><b>購入経路：</b>カルディコーヒーファーム店舗＋公式オンラインストア。</p>
+<p class="src">出典：<a href="https://www.kaldi.co.jp/ec/pro/disp/1/8595019613423" target="_blank" rel="noopener">カルディコーヒーファーム 公式オンラインストア「カーラ チョコカレンダー(ヨゼフ・ラダデザイン) 75g【クリスマス】」</a></p>
+</div>
+<div class="detail-store" id="detail-s11" hidden>
+<p class="d-brand">成城石井<span class="d-en">SEIJO ISHII</span></p>
+<span class="badge ok">2026年 定番・11月6日発売</span>
+<h3 class="d-title">成城石井自家製 イタリア産マロンのショコラシュトーレン</h3>
+<p class="d-price">3,554円</p>
+<p class="item-desc">1本。イタリア産マロンを使ったショコラ仕立てのシュトーレン。オールバター生地の自家製シリーズ。</p>
+<p class="route"><b>購入経路：</b>2026年11月6日発売。成城石井全231店舗のうち190店舗＋公式オンラインショップ「成城石井.com」。</p>
+<p class="src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000166.000027211.html" target="_blank" rel="noopener">株式会社成城石井 プレスリリース（PR TIMES）</a></p>
+</div>
+<div class="detail-store" id="detail-s12" hidden>
+<p class="d-brand">無印良品<span class="d-en">MUJI</span></p>
+<span class="badge ok">2026年 季節限定クリスマスデザイン</span>
+<h3 class="d-title">【大袋】塩チョコスティックパイ</h3>
+<p class="d-price">420円</p>
+<p class="item-desc">大袋の塩チョコスティックパイが、季節限定のクリスマスデザインで登場。</p>
+<p class="route"><b>購入経路：</b>無印良品の店舗＋ネットストア。</p>
+<p class="src">出典：<a href="https://www.muji.com/jp/ja/store/search/cmdty/クリスマス お菓子" target="_blank" rel="noopener">無印良品 公式サイト「クリスマス お菓子」検索結果</a></p>
+</div>
+<div class="detail-store" id="detail-s13" hidden>
+<p class="d-brand">カルディ<span class="d-en">KALDI COFFEE FARM</span></p>
+<span class="badge none">オンライン完売</span>
+<h3 class="d-title">クリスマスぱっちんポーチ</h3>
+<p class="d-price">各484円</p>
+<p class="item-desc">チョコレート3個（12.9g）入り。バネ式の口金でぱちんと開閉するミニポーチで、カラーは白・緑・オレンジの3種。絵柄は色ごとに違い、白はクマが荷車を引く姿、オレンジはソリで雪だるまを運ぶ姿、緑はキツネやリスが雪の上でひと休みする姿。サイズ100×120mm。2026年12月19日確認時点でカルディ公式オンラインストアは完売。店舗在庫は未確認。</p>
+<p class="route"><b>購入経路：</b>カルディコーヒーファーム店舗＋公式オンラインストア。数量限定。</p>
+<p class="src">出典：<a href="https://www.kaldi.co.jp/ec/pro/disp/1/2026xmpatchin" target="_blank" rel="noopener">カルディコーヒーファーム 公式オンラインストア「クリスマスぱっちんポーチ 1個【クリスマス】」</a></p>
+</div>
+<div class="detail-store" id="detail-s14" hidden>
+<p class="d-brand">無印良品<span class="d-en">MUJI</span></p>
+<span class="badge ok">2026年 季節限定</span>
+<h3 class="d-title">季節のコーヒー 冬ブレンド ドリップ（個装販売）</h3>
+<p class="d-price">150円</p>
+<p class="item-desc">季節のコーヒーの冬ブレンド。1杯分のドリップタイプを個装販売する形で、公式店舗記事の「クリスマスのお菓子特集」で紹介されている。</p>
+<p class="route"><b>購入経路：</b>無印良品の店舗（Café＆Meal MUJI併設店など）。</p>
+<p class="src">出典：<a href="https://www.muji.com/jp/ja/shop/045589/articles/muji-staff/1636902" target="_blank" rel="noopener">無印良品 グランフロント大阪 公式記事「クリスマスのお菓子特集」</a></p>
+</div>
+<div class="detail-store" id="detail-s18" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年限定</span>
+<h3 class="d-title">ロンポワン クリスマスティー 2026 ～ブッシュドノエル～ クッキー</h3>
+<p class="d-price">420円</p>
+<p class="item-desc">クッキー6枚入。今年限定のクリスマスティー「ブッシュ ド ノエル」をイメージしたココアクッキーで、和柑橘のピールが香り、山椒の清涼感がアクセント。アレルギー特定原材料は小麦・卵・乳を使用。賞味期限は製造日より120日。</p>
+<p class="route"><b>購入経路：</b>ルピシアの店舗・オンラインストア。</p>
+<p class="src">出典：<a href="https://www.lupicia.co.jp/ebook/magazine/2026/11/" target="_blank" rel="noopener">ルピシア「おたより。」2026年11月号</a></p>
+</div>
+<div class="detail-store" id="detail-s19" hidden>
+<p class="d-brand">ルピシア<span class="d-en">LUPICIA</span></p>
+<span class="badge ok">2026年冬・数量限定</span>
+<h3 class="d-title">2026冬 焼き菓子と紅茶のセット</h3>
+<p class="d-price">2,500円</p>
+<p class="item-desc">ニセコの工房で一つひとつ焼き上げた焼き菓子3種と紅茶3種が各2個ずつ入った詰め合わせ。数量限定。</p>
+<p class="route"><b>購入経路：</b>ルピシアの店舗・オンラインストア。</p>
+<p class="src">出典：<a href="https://www.keio-sc.jp/shopnews/detail/?cd=009936&amp;scd=000160" target="_blank" rel="noopener">ルピシア ショップニュース</a></p>
+</div>
+<div class="detail-store" id="detail-s20" hidden>
+<p class="d-brand">デメル<span class="d-en">DEMEL</span></p>
+<span class="badge ok">2026年クリスマス商品</span>
+<h3 class="d-title">デメルアドヴェントカレンダー</h3>
+<p class="d-price">16,740円</p>
+<p class="item-desc">24個の小箱にクッキーやチョコレートなど24種類のDEMEL人気のお菓子が入ったアドベントカレンダー。</p>
+<p class="route"><b>購入経路：</b>デメル公式オンラインショップ＋店舗。販売期間は公式オンラインショップで2026年11月2日～12月25日頃。</p>
+<p class="src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000054.000045150.html" target="_blank" rel="noopener">デメル・ジャパン株式会社のプレスリリース（PR TIMES）</a></p>
+</div>
+<div class="detail-store" id="detail-s21" hidden>
+<p class="d-brand">デメル<span class="d-en">DEMEL</span></p>
+<span class="badge ok">2026年クリスマス商品</span>
+<h3 class="d-title">クリストシュトーレン</h3>
+<p class="d-price">3,888円</p>
+<p class="item-desc">ラム酒に漬込んだドライフルーツとナッツをスパイシーな生地に加えて焼き上げたクリスマスの代表的な焼き菓子。</p>
+<p class="route"><b>購入経路：</b>デメル公式オンラインショップ＋店舗。販売期間は公式オンラインショップで2026年11月2日～12月25日頃。</p>
+<p class="src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000054.000045150.html" target="_blank" rel="noopener">デメル・ジャパン株式会社のプレスリリース（PR TIMES）</a></p>
+</div>
+<div class="detail-store" id="detail-s22" hidden>
+<p class="d-brand">デメル<span class="d-en">DEMEL</span></p>
+<span class="badge ok">2026年クリスマス商品</span>
+<h3 class="d-title">クリストショコラ</h3>
+<p class="d-price">4,320円</p>
+<p class="item-desc">ラム酒風味のチョコレートガナッシュ（アルコール不使用）をサンドしたケーキ。</p>
+<p class="route"><b>購入経路：</b>デメル公式オンラインショップ＋店舗。販売期間は公式オンラインショップで2026年11月2日～12月25日頃。</p>
+<p class="src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000054.000045150.html" target="_blank" rel="noopener">デメル・ジャパン株式会社のプレスリリース（PR TIMES）</a></p>
+</div>
+<div class="detail-store" id="detail-s23" hidden>
+<p class="d-brand">デメル<span class="d-en">DEMEL</span></p>
+<span class="badge ok">2026年クリスマス商品</span>
+<h3 class="d-title">トリュフ（クリスマスラベル）</h3>
+<p class="d-price">4粒入 2,160円／9粒入 4,860円／13粒入 7,020円</p>
+<p class="item-desc">クリスマスラベルのトリュフ。4粒入 2,160円／9粒入 4,860円／13粒入 7,020円（いずれも税込）。</p>
+<p class="route"><b>購入経路：</b>デメル公式オンラインショップ＋店舗。販売期間は公式オンラインショップで2026年11月2日～12月25日頃。</p>
+<p class="src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000054.000045150.html" target="_blank" rel="noopener">デメル・ジャパン株式会社のプレスリリース（PR TIMES）</a></p>
+</div>
+<div class="detail-store" id="detail-s15" hidden>
+<p class="d-brand">カルディ<span class="d-en">KALDI COFFEE FARM</span></p>
+<span class="badge none">オンライン完売</span>
+<h3 class="d-title">クリスマスポシェット シマエナガ</h3>
+<p class="d-price">858円</p>
+<p class="item-desc">いちごチョコクリーム入りマシュマロ3個入り。シマエナガをかたどったふわふわのミニポシェットで、目とくちばし、足は刺しゅう、茶色の羽としっぽ付き。上部はファスナー開閉。サイズ140×120×50mm。2026年12月19日確認時点でカルディ公式オンラインストアは完売。店舗在庫は未確認。</p>
+<p class="route"><b>購入経路：</b>カルディコーヒーファーム店舗＋公式オンラインストア。数量限定。</p>
+<p class="src">出典：<a href="https://www.kaldi.co.jp/ec/pro/disp/1/4515996104633" target="_blank" rel="noopener">カルディコーヒーファーム 公式オンラインストア「クリスマスポシェット シマエナガ 1個【クリスマス】」</a></p>
+</div>
+<div class="detail-store" id="detail-s16" hidden>
+<p class="d-brand">無印良品<span class="d-en">MUJI</span></p>
+<span class="badge ok">2026年 季節限定</span>
+<h3 class="d-title">クリスマス てんさい糖ビスケット／オーナメントビスケット</h3>
+<p class="d-price">各120円</p>
+<p class="item-desc">クリスマスの小袋ビスケット2種。「クリスマス てんさい糖ビスケット」と、オーナメントのように楽しめる「オーナメントビスケット」。公式店舗記事の「クリスマスのお菓子特集」で各120円（税込）と紹介されている。</p>
+<p class="route"><b>購入経路：</b>無印良品の店舗＋ネットストア。</p>
+<p class="src">出典：<a href="https://www.muji.com/jp/ja/shop/045589/articles/muji-staff/1636902" target="_blank" rel="noopener">無印良品 グランフロント大阪 公式記事「クリスマスのお菓子特集」</a></p>
+</div>
+<div class="detail-store" id="detail-s17" hidden>
+<p class="d-brand">無印良品<span class="d-en">MUJI</span></p>
+<span class="badge ok">2026年 季節限定</span>
+<h3 class="d-title">クリスマス カラフルチョコ／クリスマス つぶグミ</h3>
+<p class="d-price">各120円</p>
+<p class="item-desc">クリスマスパッケージの小袋お菓子2種。「クリスマス カラフルチョコ」と「クリスマス つぶグミ」。公式店舗記事の「クリスマスのお菓子特集」で各120円（税込）と紹介されている。</p>
+<p class="route"><b>購入経路：</b>無印良品の店舗＋ネットストア。</p>
+<p class="src">出典：<a href="https://www.muji.com/jp/ja/shop/045589/articles/muji-staff/1636902" target="_blank" rel="noopener">無印良品 グランフロント大阪 公式記事「クリスマスのお菓子特集」</a></p>
+</div>
+
+    <script>
+      (function () {
+        /* ---------- tabs ---------- */
+        var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn[data-tab]"));
+        var panels = Array.prototype.slice.call(document.querySelectorAll(".panel[data-panel]"));
+        function selectTab(key) {
+          tabBtns.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === key ? "true" : "false"); });
+          panels.forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-panel") === key); });
+          window.scrollTo(0, 0);
+        }
+        tabBtns.forEach(function (b) {
+          b.addEventListener("click", function () { selectTab(b.getAttribute("data-tab")); });
+        });
+
+        /* ---------- product lists: brand dropdown / keyword search / sort / expand / layer ---------- */
+        var GROUPS = ["tea", "sweets", "drinks"];
+        var PAGE = 10;
+        var expanded = { tea: false, sweets: false, drinks: false };
+        var brandFilter = { tea: "all", sweets: "all", drinks: "all" };
+        var sortMode = { tea: "newest", sweets: "newest", drinks: "newest" };
+        var searchText = { tea: "", sweets: "", drinks: "" };
+        var teaLayer = "buy";
+        Array.prototype.slice.call(document.querySelectorAll(".pcard")).forEach(function (c, i) {
+          c.setAttribute("data-ord", i);
+        });
+        /* short overview line on each row, taken from the detail text */
+        Array.prototype.slice.call(document.querySelectorAll(".pcard")).forEach(function (card) {
+          var store = document.getElementById(card.getAttribute("data-detail"));
+          if (!store) return;
+          var src = store.querySelector(".item-desc") || store.querySelector(".wine-full p");
+          if (!src) return;
+          var t = src.textContent.replace(/\s+/g, " ").trim();
+          if (!t) return;
+          var short;
+          var head = t.split("。")[0];
+          if (head.length >= 6 && head.length <= 30) {
+            short = head;
+          } else if (t.length <= 30) {
+            short = t.replace(/。$/, "");
+          } else {
+            var cut = t.slice(0, 26);
+            var idx = cut.lastIndexOf("、");
+            if (idx >= 12) cut = cut.slice(0, idx);
+            short = cut.replace(/[。、]$/, "") + "…";
+          }
+          var main = card.querySelector(".pc-main");
+          if (!main) return;
+          var d = document.createElement("span");
+          d.className = "pc-desc";
+          d.textContent = short;
+          main.appendChild(d);
+        });
+        function priceOf(card) {
+          var el = card.querySelector(".pc-price");
+          if (!el) return null;
+          var m = el.textContent.replace(/,/g, "").match(/\d+(?:\.\d+)?/);
+          return m ? parseFloat(m[0]) : null;
+        }
+        function sortCards(group) {
+          var grid = document.querySelector('[data-grid="' + group + '"]');
+          if (!grid) return;
+          var mode = sortMode[group];
+          var cards = Array.prototype.slice.call(grid.querySelectorAll(".pcard"));
+          cards.sort(function (a, b) {
+            if (mode === "default") {
+              var aNew = a.hasAttribute("data-new") ? 0 : 1;
+              var bNew = b.hasAttribute("data-new") ? 0 : 1;
+              if (aNew !== bNew) return aNew - bNew;
+            }
+            if (mode === "newest") {
+              return (+b.getAttribute("data-ord")) - (+a.getAttribute("data-ord"));
+            }
+            if (mode === "price-asc" || mode === "price-desc") {
+              var pa = priceOf(a), pb = priceOf(b);
+              if (pa === null && pb === null) return (+a.getAttribute("data-ord")) - (+b.getAttribute("data-ord"));
+              if (pa === null) return 1;
+              if (pb === null) return -1;
+              if (pa !== pb) return mode === "price-asc" ? pa - pb : pb - pa;
+            } else if (mode === "brand") {
+              var cmp = (a.getAttribute("data-brand") || "").localeCompare(b.getAttribute("data-brand") || "", "ja");
+              if (cmp !== 0) return cmp;
+            }
+            return (+a.getAttribute("data-ord")) - (+b.getAttribute("data-ord"));
+          });
+          cards.forEach(function (c) { grid.appendChild(c); });
+        }
+        function inLayer(card, group) {
+          if (group !== "tea") return true;
+          return card.getAttribute("data-avail") === teaLayer;
+        }
+        function buildBrandOptions(group) {
+          var sel = document.querySelector('[data-brand-select="' + group + '"]');
+          var grid = document.querySelector('[data-grid="' + group + '"]');
+          if (!sel || !grid) return;
+          var order = [], counts = {};
+          Array.prototype.slice.call(grid.querySelectorAll(".pcard")).forEach(function (c) {
+            if (!inLayer(c, group)) return;
+            var b = c.getAttribute("data-brand") || "";
+            if (!(b in counts)) { counts[b] = 0; order.push(b); }
+            counts[b]++;
+          });
+          var cur = brandFilter[group];
+          if (cur !== "all" && !(cur in counts)) { brandFilter[group] = "all"; cur = "all"; }
+          sel.innerHTML = "";
+          var all = document.createElement("option");
+          all.value = "all"; all.textContent = "すべてのお店・ブランド";
+          sel.appendChild(all);
+          order.forEach(function (b) {
+            var o = document.createElement("option");
+            o.value = b; o.textContent = b + "（" + counts[b] + "）";
+            sel.appendChild(o);
+          });
+          sel.value = cur;
+        }
+        function refreshGrid(group) {
+          var grid = document.querySelector('[data-grid="' + group + '"]');
+          if (!grid) return;
+          sortCards(group);
+          var cards = Array.prototype.slice.call(grid.querySelectorAll(".pcard"));
+          var bf = brandFilter[group] || "all";
+          var q = (searchText[group] || "").trim();
+          var filtering = bf !== "all" || q !== "";
+          var shown = 0, match = 0;
+          cards.forEach(function (card) {
+            var ok = inLayer(card, group);
+            if (ok) ok = bf === "all" || card.getAttribute("data-brand") === bf;
+            if (ok && q !== "") ok = card.textContent.indexOf(q) !== -1;
+            if (ok) match++;
+            var show = ok && (expanded[group] || filtering || shown < PAGE);
+            if (ok && show) shown++;
+            card.hidden = !show;
+          });
+          var btn = document.querySelector('[data-more="' + group + '"]');
+          if (btn) {
+            btn.hidden = expanded[group] || filtering || match <= PAGE;
+            btn.textContent = "すべて見る（全" + match + "件）";
+          }
+          var count = document.querySelector('[data-count="' + group + '"]');
+          if (count) {
+            if (group === "tea" && match === 0 && teaLayer === "buy" && filtering) {
+              count.textContent = "0件 — 定番・海外のほうにあるかも。下のボタンから切り替えて探せます";
+            } else if (group === "tea" && teaLayer === "other") {
+              count.textContent = "定番・海外：" + (filtering ? (match + "件を表示中") : ("全" + match + "件" + (expanded[group] || match <= PAGE ? "を表示中" : "・まず" + PAGE + "件を表示中")));
+            } else {
+              count.textContent = filtering ? (match + "件を表示中") : ("全" + match + "件" + (expanded[group] || match <= PAGE ? "を表示中" : "・まず" + PAGE + "件を表示中"));
+            }
+          }
+        }
+        buildBrandOptions("tea");
+        GROUPS.forEach(refreshGrid);
+        Array.prototype.slice.call(document.querySelectorAll("[data-more]")).forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            expanded[btn.getAttribute("data-more")] = true;
+            refreshGrid(btn.getAttribute("data-more"));
+          });
+        });
+        Array.prototype.slice.call(document.querySelectorAll("[data-brand-select]")).forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            var group = sel.getAttribute("data-brand-select");
+            brandFilter[group] = sel.value;
+            refreshGrid(group);
+          });
+        });
+        Array.prototype.slice.call(document.querySelectorAll("[data-sort-select]")).forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            var group = sel.getAttribute("data-sort-select");
+            sortMode[group] = sel.value;
+            refreshGrid(group);
+          });
+        });
+        Array.prototype.slice.call(document.querySelectorAll("[data-search]")).forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            var group = inp.getAttribute("data-search");
+            searchText[group] = inp.value;
+            refreshGrid(group);
+          });
+        });
+        Array.prototype.slice.call(document.querySelectorAll("[data-layer-go]")).forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            teaLayer = btn.getAttribute("data-layer-go");
+            expanded.tea = false;
+            brandFilter.tea = "all";
+            searchText.tea = "";
+            var inp = document.querySelector('[data-search="tea"]');
+            if (inp) inp.value = "";
+            Array.prototype.slice.call(document.querySelectorAll("[data-layer-go]")).forEach(function (b) {
+              b.hidden = b.getAttribute("data-layer-go") === teaLayer;
+            });
+            buildBrandOptions("tea");
+            refreshGrid("tea");
+            var head = document.querySelector('[data-panel="tea"] .panel-head');
+            if (head) head.scrollIntoView();
+          });
+        });
+
+        /* ---------- detail sheet ---------- */
+        var sheet = document.getElementById("sheet");
+        var backdrop = document.getElementById("sheetBackdrop");
+        var body = document.getElementById("sheetBody");
+        var pos = document.getElementById("sheetPos");
+        var prevBtn = document.getElementById("sheetPrev");
+        var nextBtn = document.getElementById("sheetNext");
+        var closeBtn = document.getElementById("sheetClose");
+        var currentList = [], currentIdx = -1, lastFocus = null;
+
+        function renderSheet() {
+          var id = currentList[currentIdx];
+          var store = document.getElementById(id);
+          if (!store) return;
+          body.innerHTML = store.innerHTML;
+          pos.textContent = (currentIdx + 1) + " / " + currentList.length;
+          prevBtn.disabled = currentIdx <= 0;
+          nextBtn.disabled = currentIdx >= currentList.length - 1;
+          sheet.scrollTop = 0;
+        }
+        function openSheet(id, group) {
+          var all = Array.prototype.slice.call(document.querySelectorAll('[data-detail][data-group="' + group + '"]'));
+          currentList = all.map(function (el) { return el.getAttribute("data-detail"); });
+          currentIdx = currentList.indexOf(id);
+          if (currentIdx < 0) { currentList = [id]; currentIdx = 0; }
+          lastFocus = document.activeElement;
+          backdrop.hidden = false;
+          sheet.hidden = false;
+          document.body.style.overflow = "hidden";
+          renderSheet();
+          closeBtn.focus();
+        }
+        function closeSheet() {
+          backdrop.hidden = true;
+          sheet.hidden = true;
+          document.body.style.overflow = "";
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        function step(d) {
+          var n = currentIdx + d;
+          if (n < 0 || n >= currentList.length) return;
+          currentIdx = n;
+          renderSheet();
+        }
+        Array.prototype.slice.call(document.querySelectorAll("[data-detail]")).forEach(function (el) {
+          el.addEventListener("click", function () {
+            openSheet(el.getAttribute("data-detail"), el.getAttribute("data-group"));
+          });
+        });
+        closeBtn.addEventListener("click", closeSheet);
+        backdrop.addEventListener("click", closeSheet);
+        prevBtn.addEventListener("click", function () { step(-1); });
+        nextBtn.addEventListener("click", function () { step(1); });
+        document.addEventListener("keydown", function (e) {
+          if (sheet.hidden) return;
+          if (e.key === "Escape") closeSheet();
+          if (e.key === "ArrowLeft") step(-1);
+          if (e.key === "ArrowRight") step(1);
+        });
+        var touchX = null;
+        sheet.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+        sheet.addEventListener("touchend", function (e) {
+          if (touchX === null) return;
+          var dx = e.changedTouches[0].clientX - touchX;
+          touchX = null;
+          if (Math.abs(dx) < 56) return;
+          step(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      })();
+    </script>
+  </body>
+</html>
